@@ -1,9 +1,9 @@
 extends: existence
-# Source: none in the Nordic guide. Every entry comes from the MSWSG A-Z word list, where each is "Don't use".
-# "and so on" was removed: writing-tips/jargon.md recommends it ("etc. | and so on").
-# source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/abort-abortion
+# NordicExtra: not part of the Nordic TechDocs Style Guide. Do not enable it for Nordic documentation.
+# Every entry comes from the MSWSG A-Z word list, where each is "Don't use".
+# "and so on" was removed: the Nordic guide recommends it (writing-tips/jargon.md, "etc. | and so on").
 message: "Do not use '%s'."
-link: https://nordicplayground.github.io/techdocs-style-guide/glossary/#list-of-terms
+link: https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/
 ignorecase: true
 level: error
 tokens:

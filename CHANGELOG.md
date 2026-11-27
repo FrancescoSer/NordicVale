@@ -59,6 +59,14 @@ Changes from the prototypes in the gap analysis:
 - `Slang`: does not flag `cool-down`.
 - `TrademarkSymbols`: does not flag a sentence about the symbol (`First use has ®`), and the alert covers the whole word.
 
+### Removed from Nordic (moved to NordicExtra)
+
+Nordic is backed by the Nordic guide only. These are now in the separate `NordicExtra` style, released as `NordicExtra.zip`:
+
+- `Avoid`, `OtherSubstitutions`, and `Contractions`.
+- The MSWSG-only entries of `Terms` (such as `adaptor`, `cell phone`, `24/7`), `Vocab` (such as `alert`, `beta`, `and/or`), and `Ordinal` (`firstly`, `secondly`).
+- `check-sources.py` fails if a Nordic rule cites `source: MSWSG` or has no `# Source:` line.
+
 ### Changes to existing rules
 
 - `Accessibility`: flags `able-bodied` and `non-disabled` again. The guide does not cover them, but the [MSWSG accessibility terms](https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/accessibility-terms) still list them as terms to avoid. They are tagged `# source: MSWSG`.
@@ -85,13 +93,13 @@ Changes from the prototypes in the gap analysis:
 - `scripts/check-sources.py`: checks that every `link:` anchor and every `# Source:` quote still matches the guide, and regenerates `coverage/nordic-guide.yml` with `--write-coverage`.
 - CI runs `check-sources.py` against the guide release set in `.github/workflows/main.yml`.
 - `scripts/gen-vocab.py`: writes the spelling vocabulary `config/vocabularies/Nordic/accept.txt` (18 words) from `glossary.md` and `product-names.md`. CI checks that it is up to date. The spelling rule stays disabled: it gives 3,126 suggestions on the nRF Connect SDK documentation, even with the vocabulary.
-- 71 rules, each with a cucumber feature, a Markdown fixture, and a reStructuredText fixture.
+- 68 Nordic rules, each with a cucumber feature, a Markdown fixture, and a reStructuredText fixture.
 - The `Glossary` reStructuredText fixture has a case with the 40 roles that the nRF Connect SDK documentation uses most, such as `:kconfig:option:`, `:zephyr:board:`, and `:guilabel:`. It checks that `TokenIgnores` skips each of them.
 - README: install Vale 3.25.1 or later with `pip install "vale>=3.25.1"` or the standalone binary, not the snap build; describe the reStructuredText settings, the rule pairs, the levels, and the source check.
 
 ### Update to match the guide (commit `0ef70e3`)
 
-Every rule was checked against guide release 1.0.2. Entries that come only from the MSWSG are kept and tagged `# source: MSWSG`. Messages have no contractions. Rules lint both Markdown and reStructuredText.
+Every rule was checked against guide release 1.0.2. Entries from MSWSG word lists that apply a Nordic principle are tagged `# List origin: MSWSG`. Rules and entries that the guide does not back are in `NordicExtra`. Messages have no contractions. Rules lint both Markdown and reStructuredText.
 
 Level changes:
 

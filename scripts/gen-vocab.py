@@ -83,7 +83,7 @@ def words(chunks):
 
 
 # Nordic rules that flag prohibited terms and case variants, such as BLE or NRF52840.
-PROHIBITING = ('Glossary', 'GlossaryPreferred', 'Terms', 'Avoid', 'InformalAbbreviations')
+PROHIBITING = ('Glossary', 'GlossaryPreferred', 'Terms', 'InformalAbbreviations')
 
 
 def flagged_by(words_, ini):

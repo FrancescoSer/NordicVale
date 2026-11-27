@@ -6,7 +6,7 @@ extends: existence
 #   (PM 12/1/17 – 4:45 PM): a digit on either side;
 # - as a list term separator (DMA mode – Transfers data): the definition
 #   after the dash starts with a capital letter.
-message: "Remove the spaces around the dash in '%s'."
+message: "Remove the spaces around the dash in '%s'. To separate a list term from its definition, use a spaced en dash (–) before a capitalized definition."
 link: https://nordicplayground.github.io/techdocs-style-guide/punctuation/dashes-and-hyphens/#do-not-use-an-en-dash
 nonword: true
 level: error

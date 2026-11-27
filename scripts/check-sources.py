@@ -150,6 +150,8 @@ def check(guide):
                 if candidate in coverage:
                     coverage[candidate].add(rule)
 
+        if not re.search(r'^#\s*Source:', text, re.M):
+            errors.append(f'{rel}: no "# Source:" line that cites the Nordic guide')
         in_source = False
         for line in text.splitlines():
             stripped = line.strip()
@@ -157,6 +159,10 @@ def check(guide):
                 in_source = False
                 continue
             if 'source: MSWSG' in line:
+                errors.append(f'{rel}: Nordic rules must not cite MSWSG as a source. Use "List origin: MSWSG" or move the entry to NordicExtra')
+                in_source = False
+                continue
+            if 'List origin: MSWSG' in line:
                 in_source = False
                 continue
             if re.match(r'#\s*Source:', stripped):

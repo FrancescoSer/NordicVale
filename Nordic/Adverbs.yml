@@ -4,7 +4,7 @@ extends: existence
 # Source: writing-tips/bias-free-communication.md, "Do not use "simply," "just," or "easy"" and
 # "Treat readers as peers" ("Obviously, ...").
 # The word list itself comes from the MSWSG principle, not from the Nordic guide:
-# source: MSWSG https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
+# List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
 # Whether an adverb is necessary is a judgment call, so this is a suggestion.
 message: "Remove '%s' if it is not important to the meaning of the statement."
 link: https://nordicplayground.github.io/techdocs-style-guide/writing-tips/#omit-unnecessary-adverbswords

@@ -3,7 +3,7 @@ extends: substitution
 # concise and direct." Entries from that page cite their line. The other entries come
 # from the MSWSG list behind this rule and fall under the same Nordic principle
 # ("Replace phrases with single words", redundancies.md:124). The phrases marked
-# "source: MSWSG" are on the MSWSG page itself.
+# "List origin: MSWSG" are on the MSWSG page itself.
 message: "Consider using '%s' instead of '%s'."
 link: https://nordicplayground.github.io/techdocs-style-guide/writing-tips/redundancies/
 ignorecase: true
@@ -44,7 +44,7 @@ swap:
   group together: group
   had done previously: had done
   has the ability to: can
-  # MSWSG also lists "as a means to". source: MSWSG https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
+  # MSWSG also lists "as a means to". List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
   (?:in order to|as a means to): to
   in spite of the fact that: although|despite
   in the event that: if
@@ -124,7 +124,7 @@ swap:
   on a regular basis: regularly
   take into consideration: consider
   # --- MSWSG list, under redundancies.md:124 ---
-  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
+  # List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
   # "eliminate" is not here: redundancies.md:22 and :29 use it as the concise form.
   (?:extract|take away): remove
   (?:inform|let me know): tell

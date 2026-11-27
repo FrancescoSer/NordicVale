@@ -162,7 +162,11 @@ To check that your configuration loads without warnings, run `vale ls-config`.
 
 ## Rules
 
-Each rule in `Nordic/` has a `link:` to the page of the [Nordic TechDocs Style Guide](https://nordicplayground.github.io/techdocs-style-guide/) it enforces, and a `# Source:` comment that quotes the guide. Entries that come only from the Microsoft Writing Style Guide, which the Nordic guide was forked from, have a `# source: MSWSG` comment.
+Each rule in `Nordic/` has a `link:` to the page of the [Nordic TechDocs Style Guide](https://nordicplayground.github.io/techdocs-style-guide/) it enforces, and a `# Source:` comment that quotes the guide. Some word lists (`Adverbs`, `Wordiness`, `GenderBias`, `Accessibility`) apply a principle of the guide, and their entries come from the Microsoft Writing Style Guide (MSWSG), which the Nordic guide was forked from. Those entries have a `# List origin: MSWSG` comment. A Nordic rule never cites MSWSG as a `# Source:`, and `scripts/check-sources.py` enforces this.
+
+### NordicExtra
+
+Rules and entries that the Nordic guide does not back are in the separate `NordicExtra/` style, which is not part of Nordic: `Avoid`, `Contractions`, `OtherSubstitutions`, and the MSWSG-only entries of `Terms`, `Vocab`, and `Ordinal`. Do not enable it for Nordic documentation. Releases publish it as `NordicExtra.zip`.
 
 `coverage/nordic-guide.yml` lists, for each page of the guide, the rules that enforce it.
 
@@ -176,7 +180,7 @@ To fail a CI job only on errors, run `vale --minAlertLevel=error`.
 
 Some rules come in pairs:
 
-- `Contractions` (suggestion) suggests expanding a contraction, because the guide says to use contractions carefully. `ContractionsAvoid` (warning) flags the forms the guide prohibits, such as `it's`, `that's`, and `gonna`.
+- `ContractionsAvoid` (warning) flags the forms the guide prohibits, such as `it's`, `that's`, and `gonna`.
 - `HeadingPunctuation` (warning) flags `? ! : ; ,` at the end of a heading. `HeadingPeriod` (error) flags a period.
 - `Foreign` replaces `vs.` with `versus` in running text. `HeadingVersus` asks for `vs.` in headings, as the guide requires.
 - `URLFormat` covers how to write a web address. `LinkText` flags vague link text such as `click here`.
@@ -191,8 +195,8 @@ These rules are disabled (`.yml_ignored`) until the style guide resolves a confl
 
 | Check | Implementations |
 |:---|:---|
-| `existence` | `Accessibility.yml`, `AdmonitionType.yml`, `Adverbs.yml`, `AltText.yml`, `Apostrophes.yml`, `Avoid.yml`, `CodeFormatting.yml`, `ColonMisuse.yml`, `CommaThen.yml`, `CompoundNumbers.yml`, `Condescending.yml`, `ContractionsAvoid.yml`, `Dashes.yml`, `DateFormat.yml`, `DateNumbers.yml`, `DateOrder.yml`, `Ellipses.yml`, `Exclamation.yml`, `FirstPerson.yml`, `FromRange.yml`, `Gender.yml`, `GeneralURL.yml`, `HeadingAcronyms.yml`, `HeadingCodeOnly.yml`, `HeadingColons.yml`, `HeadingDepth.yml`, `HeadingPeriod.yml`, `HeadingPunctuation.yml`, `Hyphens.yml`, `LeadingZero.yml`, `LinkText.yml`, `MonthYearComma.yml`, `Negative.yml`, `NonEnglish.yml`, `NumberWithUnit.yml`, `Ordinal.yml`, `OxfordComma.yml`, `Passive.yml`, `Percentages.yml`, `Plurals.yml`, `PrintReferences.yml`, `PriorReading.yml`, `Quotes.yml`, `RangeTime.yml`, `Semicolon.yml`, `Slang.yml`, `Spacing.yml`, `Suspended.yml`, `TableNotes.yml`, `TrademarkSymbols.yml`, `Vocab.yml`, `We.yml` |
-| `substitution` | `AmericanSpelling.yml`, `Contractions.yml`, `CulturallySensitive.yml`, `Foreign.yml`, `GenderBias.yml`, `Glossary.yml`, `GlossaryPreferred.yml`, `HeadingVersus.yml`, `HexPrefix.yml`, `Idioms.yml`, `InformalAbbreviations.yml`, `OtherSubstitutions.yml`, `Shall.yml`, `Terms.yml`, `URLFormat.yml`, `Wordiness.yml` |
+| `existence` | `Accessibility.yml`, `AdmonitionType.yml`, `Adverbs.yml`, `AltText.yml`, `Apostrophes.yml`, `CodeFormatting.yml`, `ColonMisuse.yml`, `CommaThen.yml`, `CompoundNumbers.yml`, `Condescending.yml`, `ContractionsAvoid.yml`, `Dashes.yml`, `DateFormat.yml`, `DateNumbers.yml`, `DateOrder.yml`, `Ellipses.yml`, `Exclamation.yml`, `FirstPerson.yml`, `FromRange.yml`, `Gender.yml`, `GeneralURL.yml`, `HeadingAcronyms.yml`, `HeadingCodeOnly.yml`, `HeadingColons.yml`, `HeadingDepth.yml`, `HeadingPeriod.yml`, `HeadingPunctuation.yml`, `Hyphens.yml`, `LeadingZero.yml`, `LinkText.yml`, `MonthYearComma.yml`, `Negative.yml`, `NonEnglish.yml`, `NumberWithUnit.yml`, `Ordinal.yml`, `OxfordComma.yml`, `Passive.yml`, `Percentages.yml`, `Plurals.yml`, `PrintReferences.yml`, `PriorReading.yml`, `Quotes.yml`, `RangeTime.yml`, `Semicolon.yml`, `Slang.yml`, `Spacing.yml`, `Suspended.yml`, `TableNotes.yml`, `TrademarkSymbols.yml`, `Vocab.yml`, `We.yml` |
+| `substitution` | `AmericanSpelling.yml`, `CulturallySensitive.yml`, `Foreign.yml`, `GenderBias.yml`, `Glossary.yml`, `GlossaryPreferred.yml`, `HeadingVersus.yml`, `HexPrefix.yml`, `Idioms.yml`, `InformalAbbreviations.yml`, `Shall.yml`, `Terms.yml`, `URLFormat.yml`, `Wordiness.yml` |
 | `capitalization` | `Headings.yml` |
 | `conditional` | `Acronyms.yml` |
 | `occurrence` | `SentenceLength.yml` |

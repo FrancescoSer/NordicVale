@@ -3,7 +3,7 @@ extends: existence
 # Do not use words that imply pity, such as stricken with or suffering from."
 # Source: writing-tips/accessibility.md, "refer to a person who has a kind of disability, not a disabled person."
 # The individual terms come from the MSWSG "Do not use (offensive/insensitive)" column:
-# source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/accessibility-terms
+# List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/accessibility-terms
 # Several terms (lame, dumb, suffers from) also have non-disability meanings, so this is a warning.
 message: "Do not use language (such as '%s') that defines people by their disability."
 link: https://nordicplayground.github.io/techdocs-style-guide/writing-tips/bias-free-communication/#focus-on-people-not-disabilities
