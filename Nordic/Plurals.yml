@@ -7,4 +7,6 @@ nonword: true
 ignorecase: true
 level: error
 tokens:
-  - '(?<![\w-])\w[\w-]*\((?:s|es)\)'
+  # The marker is lowercase only, so a protocol with an optional secure
+  # variant, such as HTTP(S) or CoAP(S), does not match.
+  - '(?<![\w-])\w[\w-]*\((?-i:s|es)\)'

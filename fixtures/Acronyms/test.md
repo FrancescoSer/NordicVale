@@ -15,3 +15,5 @@ Send a GET or POST request. Set the PATH variable. Read the NOTE. Enter System O
 The nRF Connect SDK is the SDK.
 
 Use `DAFB` when it is code.
+
+NCSDK-34745: The image fails to boot (DRGN-12345). The image uses SHA-256 hashes.

@@ -100,4 +100,5 @@ Feature: Glossary
             test.rst:30:63:Nordic.Glossary:Use 'DK boards' instead of 'DKs'.
             test.rst:30:76:Nordic.Glossary:Use 'Bare Metal' instead of 'baremetal'.
             test.rst:30:89:Nordic.Glossary:Use 'Bare Metal' instead of 'bare-metal'.
+            test.rst:44:22:Nordic.Glossary:Use 'nRF Connect SDK' instead of 'NCS'.
             """

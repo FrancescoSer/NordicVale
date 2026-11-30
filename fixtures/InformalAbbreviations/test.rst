@@ -12,3 +12,5 @@ Edit the prj.conf file and the config.json file.
 Run ``git clone repo`` and set the ``config`` value.
 
 See the nRF21540 DB product page.
+
+West is similar to Google's Repo tool.

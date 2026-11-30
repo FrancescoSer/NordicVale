@@ -6,7 +6,9 @@ link: https://nordicplayground.github.io/techdocs-style-guide/acronyms/#first-us
 level: suggestion
 ignorecase: false
 # Ensures that the existence of 'first' implies the existence of 'second'.
-first: '\b([A-Z]{3,5})\b'
+# Not the project key of a Jira issue key, written as "NCSDK-34745: Title" or
+# "(NCSDK-34745)". Other forms, such as SHA-256 or EUI-64, are still checked.
+first: '\b([A-Z]{3,5})\b(?!-\d+:)(?!-\d+\)(?<=\([A-Z]{3,5}-\d+\)))'
 # The spelled-out form is lowercase except for proper nouns (acronyms.md:54), so the
 # words before the parentheses can have any case and can contain hyphens and slashes,
 # for example "general-purpose input/output (GPIO)".

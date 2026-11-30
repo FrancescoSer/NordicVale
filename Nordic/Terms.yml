@@ -27,7 +27,8 @@ swap:
   '(?-i:zb|zB)': ZB
   '(?-i:gbps|GBPS)': Gbps
   # Source: glossary.md:449, "J-Link". Command syntax is in code, which Vale skips.
-  jlink: J-Link
+  # Not the value of a command-line option (nrfutil device read --traits jlink).
+  '(?<!--[\w-]+[ =])jlink': J-Link
   # Source: urls-web-addresses.md uses "a URL" throughout (lines 9, 14).
   # List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/u/url
   an URL: a URL

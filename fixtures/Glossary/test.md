@@ -31,3 +31,5 @@ The Nordic thingy:91 and NORDIC THINGY:91. Order two nRF52840 DKs. Use the barem
 Do not flag `BLE`, `NCS`, or `id` in code.
 
 This is known issue NCSDK-34745.
+
+See NRF91-989 and NRF7X-323. Set NRF70_ANT_GAIN_2G. Run nrfutil device recover --family nrf53 --traits jlink.

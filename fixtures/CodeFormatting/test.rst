@@ -23,3 +23,13 @@ The stack is in the bt_ctlr.c file.
    Module<<Application [label="nrf_cloud_connect() returns"];
 
 Then call nrf_cloud_connect() again.
+
+.. nrfutil-command:: console
+
+   nrfutil device program --firmware zephyr.hex --core Network
+
+.. page-filter::
+  :name: versions
+  :tags: [("v1-0-0", "v1.0.0")]
+
+  v1-0-0  v1.0.0

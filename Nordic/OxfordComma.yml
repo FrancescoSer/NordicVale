@@ -10,6 +10,13 @@ tokens:
   # Four or more items of up to three words each, ending the clause:
   # "A, B, C and D." Items cannot contain "and" or "or", which skips a series
   # that already has the comma, and words like "that is" or "such as".
-  - '(?:\b(?!(?:and|or|that|such)\b)[\w-]+(?: (?!(?:and|or)\b)[\w-]+){0,2}, ){2,}(?!(?:and|or)\b)[\w-]+(?: (?!(?:and|or)\b)[\w-]+){0,2} (?:and|or) [\w-]+(?: [\w-]+){0,2}(?=[.?!;:)]|$)'
+  # An item cannot start with a phrase that opens an aside ("can be, for
+  # example, A or B"; "about, amongst others, A and B"), so only the series
+  # that follows it is checked.
+  - '(?<!\bfor )(?:\b(?!(?:and|or|that|such|for example|among(?:st)? others|including|like|e\.g|i\.e)\b)[\w-]+(?: (?!(?:and|or)\b)[\w-]+){0,2}, ){2,}(?!(?:and|or)\b)[\w-]+(?: (?!(?:and|or)\b)[\w-]+){0,2} (?:and|or) [\w-]+(?: [\w-]+){0,2}(?=[.?!;:)]|$)'
+  # Three or more items after an aside: "for example, A, B and C".
+  - '(?<=\b(?:for example|that is|e\.g\.|i\.e\.|such as|including), )(?:(?!(?:and|or)\b)[\w-]+(?: (?!(?:and|or)\b)[\w-]+){0,2}, )+(?!(?:and|or)\b)[\w-]+(?: (?!(?:and|or)\b)[\w-]+){0,2} (?:and|or) [\w-]+(?: [\w-]+){0,2}(?=[.?!;:)]|$)'
   # Three single-word items at the end of a sentence: "red, blue and green."
-  - '\b[\w-]+, [\w-]+ (?:and|or) [\w-]+(?=[.?!])'
+  # Not an aside with "or not" or two adverbs: "format, encrypted or not",
+  # "application, permanently or temporarily".
+  - '\b[\w-]+, (?![\w-]+ (?:and|or) not\b|[\w-]+ly (?:and|or) [\w-]+ly\b)[\w-]+ (?:and|or) [\w-]+(?=[.?!])'

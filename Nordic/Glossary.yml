@@ -78,8 +78,10 @@ swap:
   # product-names.md:144, :145, :147, "Incorrect: NRF52840, Nrf52840, nrf52840", "NPM1300, Npm1300".
   # Lowercase nrf is only matched before a bare number, not in board names
   # (nrf52840dk) or paths (nrf52840dk/nrf52840).
-  '(?:NRF|Nrf)(\d\w*)': nRF$1
-  '(?<![/\w-])nrf(\d+)(?![\w/-])': nRF$1
+  # Not a Jira issue key (NRF91-989) or a macro (NRF70_ANT_GAIN_2G).
+  '(?:NRF|Nrf)(\d[A-Za-z0-9]*)(?![\w]|-\d)': nRF$1
+  # Not the value of a command-line option (nrfutil device program --family nrf53).
+  '(?<![/\w-])(?<!--[\w-]+[ =])nrf(\d+)(?![\w/-])': nRF$1
   '(?:NRF|Nrf|nrf) [Cc]onnect': nRF Connect
   '(?:NPM|Npm)(\d{4}\w*)': nPM$1
   # product-names.md:146, "Incorrect: Nordic thingy:91, NORDIC THINGY:91".

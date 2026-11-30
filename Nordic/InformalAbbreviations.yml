@@ -13,7 +13,8 @@ swap:
   HW: hardware
   SW: software
   '(?<!\bnRF\w+ )DB': database
-  '[Rr]epo': repository
+  # Not the name of Google's Repo tool.
+  '[Rr]epo(?! tool\b)': repository
   '[Rr]epos': repositories
   '[Dd]ocs': documentation
   '[Cc]onfig(?!\.\w)': configuration

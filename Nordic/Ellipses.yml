@@ -10,6 +10,8 @@ tokens:
   # Three periods or the ellipsis character (U+2026). Skip:
   # - an ellipsis right before a closing quotation mark, which marks omitted
   #   text in quoted material ("As mentioned above...");
+  # - an ellipsis that stands for omitted code, which the guide allows: macro
+  #   arguments, FOO(...), and the rest of a list, [P0.0, P0.1, ...];
   # - an rst section adornment or transition line that docutils leaves in the
   #   text (for example, an underline that is too short).
-  - '(?m)(?:(?<!^\.*)\.{3}|^\.{3}(?!\.*[ \t]*$)|…)(?!\??["”])'
+  - '(?m)(?<![(\[])(?:(?<!^\.*)\.{3}|^\.{3}(?!\.*[ \t]*$)|…)(?!\??["”]|[)\]])'

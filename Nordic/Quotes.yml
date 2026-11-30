@@ -2,7 +2,8 @@ extends: existence
 # Source: punctuation/quotation-marks.md, "Place the final quotation mark after commas and periods."
 # Colons and semicolons go outside the quotation marks unless they are part of
 # the quoted text, so they are not checked here.
-message: "Put commas and periods inside the quotation marks."
+# Source: punctuation/quotation-marks.md, "Use code formatting, not quotation marks, for file names, directory paths, and API calls."
+message: "Put commas and periods inside the quotation marks. If the quoted text is a command, file name, path, API call, or system output, use code formatting instead."
 link: https://nordicplayground.github.io/techdocs-style-guide/punctuation/quotation-marks/#place-closing-quotation-marks
 level: error
 nonword: true

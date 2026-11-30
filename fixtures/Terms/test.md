@@ -11,3 +11,5 @@ Connect the jlink probe. The J-Link probe is fine.
 The request has a time-out. The connection can time out.
 
 Do not change `jlink` or `512 kb` in code.
+
+Run nrfutil device read --traits jlink --core secure.

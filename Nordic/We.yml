@@ -12,5 +12,7 @@ tokens:
   - \b[Ww]e\b(?!\s+recommend)
   - \b[Oo]urs?\b
   - \b[Oo]urselves\b
-  - (?<!-)\b[Uu]s\b(?!-)
+  # Not "us" as the microsecond unit: after a number (600 us) or alone in
+  # parentheses, as in a column heading (Latency (us)).
+  - (?<!-|\d\s?)\b[Uu]s\b(?!-)(?<!\(us(?=\)))
   - \b[Ll]et['’]s\b

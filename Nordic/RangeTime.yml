@@ -17,4 +17,6 @@ tokens:
   # Dates: June 1–10, June 1 - June 10.
   - '\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? \d{1,2}\s?[-–]\s?(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.? )?\d{1,2}\b'
   # Numbers with units: 1.8–3.6 V, -40°C–100°C, -3–+20 dBm, 2–3 hours.
-  - '(?<![\w.])[-–+]?\d+(?:\.\d+)?\s?(?:°[CF]|[kMG]?Hz|dBm|dB|[mµu]?[VAW]|[mµun]s|[KkMG]B|[mk]?m|cm|kΩ|Ω|ppm|hours?|minutes?|seconds?|days?|weeks?|months?|years?)?\s?[-–]\s?[-–+]?\d+(?:\.\d+)?\s?(?:°[CF]|[kMG]?Hz|dBm|dB|[mµu]?[VAW]|[mµun]s|[KkMG]B|[mk]?m|cm|kΩ|Ω|ppm|hours|minutes|seconds|days|weeks|months|years)(?![\w-])'
+  # Not a spaced dash between two values with different units, which is a
+  # list separator, not a range: "2.4 GHz - 940 ms".
+  - '(?<![\w.])(?![-–+]?\d+(?:\.\d+)?\s?(?<u>°[CF]|[kMG]?Hz|dBm|dB|[mµu]?[VAW]|[mµun]s|[KkMG]B|[mk]?m|cm|kΩ|Ω|ppm|hours?|minutes?|seconds?|days?|weeks?|months?|years?) [-–] [-–+]?\d+(?:\.\d+)?\s?(?!\k<u>(?![\w-]))(?:°[CF]|[kMG]?Hz|dBm|dB|[mµu]?[VAW]|[mµun]s|[KkMG]B|[mk]?m|cm|kΩ|Ω|ppm|hours?|minutes?|seconds?|days?|weeks?|months?|years?)(?![\w-]))[-–+]?\d+(?:\.\d+)?\s?(?:°[CF]|[kMG]?Hz|dBm|dB|[mµu]?[VAW]|[mµun]s|[KkMG]B|[mk]?m|cm|kΩ|Ω|ppm|hours?|minutes?|seconds?|days?|weeks?|months?|years?)?\s?[-–]\s?[-–+]?\d+(?:\.\d+)?\s?(?:°[CF]|[kMG]?Hz|dBm|dB|[mµu]?[VAW]|[mµun]s|[KkMG]B|[mk]?m|cm|kΩ|Ω|ppm|hours|minutes|seconds|days|weeks|months|years)(?![\w-])'

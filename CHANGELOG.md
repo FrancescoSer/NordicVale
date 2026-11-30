@@ -79,13 +79,27 @@ Nordic is backed by the Nordic guide only. These are now in the separate `Nordic
 - `URLFormat`: no longer flags `click here`. `LinkText` does.
 - `Wordiness`: adds `in the process of`, color, size, and shape phrases (`red in color`, `10 MB in size`, `round in shape`), `serves as a means of`, `it is possible to`, `it should be noted that`, `it is important to note that`, `it is important to mention that`, `it is recommended that you`, and `the fact that` (not after `due to`, `despite`, `in spite of`, `because of`, `based on`, or `matter of`). `with regard to` now suggests `about` (`writing-tips/jargon.md:93`).
 
+False positives fixed after a run over the nRF Connect SDK documentation (`main`, November 2026). Each fix has a fixture:
+
+- `Acronyms`: does not take the project key of a Jira issue key for an acronym when the key is followed by a colon (`NCSDK-34745: Title`) or is in parentheses (`(NCSDK-34745)`). An identifier such as `SHA-256` is still checked. An acronym that a `:term:` role defines, such as ``:term:`Human Interface Device (HID)` ``, now counts as defined.
+- `Ellipses`: does not flag an ellipsis inside parentheses or brackets, such as `FOO(...)` or `[a, b, ...]`. The guide allows an ellipsis for omitted code.
+- `Glossary`: does not flag `NRF` or `nrf` in a Jira issue key (`NRF91-989`), a macro (`NRF70_ANT_GAIN_2G`), or the value of a command-line option (`--family nrf53`).
+- `InformalAbbreviations`: does not flag the name of the Repo tool.
+- `OxfordComma`: does not flag a series that starts with `for example`, `including`, `such as`, or a similar phrase as the last item of another series. It flags a series that follows such a phrase. It does not flag `X, Y or not` or two adverbs that end in `-ly`.
+- `Plurals`: does not flag an uppercase `(S)`, as in the protocol names `HTTP(S)` and `CoAP(S)`.
+- `Quotes`: the message also says to use code formatting for a quoted command, file name, path, API call, or system output (`punctuation/quotation-marks.md:27-28`).
+- `RangeTime`: does not flag a spaced hyphen between two values with different units, which is a list separator (`2.4 GHz - 940 ms`).
+- `Terms`: does not flag `jlink` as the value of a command-line option (`--traits jlink`).
+- `We`: does not flag `us` as the microsecond unit (`600 us`, `(us)`).
+
 `Acronyms` does not exempt GPIO, UART, SPI, PWM, ADC, DMA, RTC, or TWI. `acronyms.md:207-210` says to spell out technical terms such as GPIO, UART, and SPI on first use on each page. A list of well-known acronyms that do not need spelling out has been proposed to the guide owners.
 
 ### Configuration
 
 - `.vale.ini` `[*.md]` `TokenIgnores`: skips `</br>`, which is not a valid HTML tag. Vale dropped it and joined the text on either side, so `Spacing` flagged table cells such as `16 bits.</br>It`. The style guide has 5 of them.
 - `.vale.ini` `[*.rst]` `TokenIgnores`: skips a `code-block`, `code`, or `sourcecode` directive whose language contains `+` or `#`, such as `C++`. Vale 3.25.1 only recognizes code directives whose language matches `[\w-]+`, so it linted the body of these blocks as prose. The nRF Connect SDK documentation has 58 of them.
-- `.vale.ini` `[sphinx]`: `CodeDirectives` lists `msc`, `uml`, `plantuml`, `ncs-include`, `table-from-rows`, `options-from-kconfig`, and `manifest-revisions-table`. Vale lints the body of a directive that docutils does not know as prose, unless it is listed here.
+- `.vale.ini` `[sphinx]`: `CodeDirectives` lists `msc`, `uml`, `plantuml`, `ncs-include`, `table-from-rows`, `options-from-kconfig`, `manifest-revisions-table`, `nrfutil-command`, `page-filter`, `version-filter`, and `doxygengroup`. Vale lints the body of a directive that docutils does not know as prose, unless it is listed here.
+- `.vale.ini` `[*.rst]` `TokenIgnores`: lints the text of the `:term:` role. The reader sees it, and it can define an acronym, as in ``:term:`Human Interface Device (HID)` ``. The other roles are still skipped.
 - `meta.json`: requires Vale 3.25.1 or later.
 
 ### Tools, tests, and continuous integration
@@ -94,7 +108,7 @@ Nordic is backed by the Nordic guide only. These are now in the separate `Nordic
 - CI runs `check-sources.py` against the guide release set in `.github/workflows/main.yml`.
 - `scripts/gen-vocab.py`: writes the spelling vocabulary `config/vocabularies/Nordic/accept.txt` (18 words) from `glossary.md` and `product-names.md`. CI checks that it is up to date. The spelling rule stays disabled: it gives 3,126 suggestions on the nRF Connect SDK documentation, even with the vocabulary.
 - 68 Nordic rules, each with a cucumber feature, a Markdown fixture, and a reStructuredText fixture.
-- The `Glossary` reStructuredText fixture has a case with the 40 roles that the nRF Connect SDK documentation uses most, such as `:kconfig:option:`, `:zephyr:board:`, and `:guilabel:`. It checks that `TokenIgnores` skips each of them.
+- The `Glossary` reStructuredText fixture has a case with the 39 roles that the nRF Connect SDK documentation uses most, such as `:kconfig:option:`, `:zephyr:board:`, and `:guilabel:`. It checks that `TokenIgnores` skips each of them, and that it does not skip `:term:`.
 - README: install Vale 3.25.1 or later with `pip install "vale>=3.25.1"` or the standalone binary, not the snap build; describe the reStructuredText settings, the rule pairs, the levels, and the source check.
 
 ### Update to match the guide (commit `0ef70e3`)

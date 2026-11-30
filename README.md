@@ -147,9 +147,9 @@ BasedOnStyles = Nordic
 The `.vale.ini` in this repository also has format-specific settings. Copy its `[*.md]`, `[*.rst]`, and `[sphinx]` sections into your configuration:
 
 - `[*.md]` `TokenIgnores` skips `</br>`. It is not a valid HTML tag, so Vale drops it and joins the text on either side, and `Spacing` flags `bits.</br>It` as `bits.It`.
-- `TokenIgnores` skips reStructuredText roles (such as `:ref:` and `:c:func:`), inline literals, `|substitutions|`, and the embedded targets of hyperlinks.
+- `TokenIgnores` skips reStructuredText roles (such as `:ref:` and `:c:func:`), inline literals, `|substitutions|`, and the embedded targets of hyperlinks. It does not skip the `:term:` role, whose text the reader sees and which can define an acronym.
 - `TokenIgnores` also skips `code-block` directives whose language contains `+` or `#`, such as `C++`. Vale 3.25.1 does not recognize these directives as code, so without this setting it lints their body as prose.
-- `[sphinx]` `CodeDirectives` lists the nRF Connect SDK directives whose body is code or generated content, such as `msc` (message sequence charts) and `ncs-include`. Vale lints the body of any other directive that docutils does not know as prose. Add the directives your project uses.
+- `[sphinx]` `CodeDirectives` lists the nRF Connect SDK directives whose body is code or generated content, such as `msc` (message sequence charts), `ncs-include`, and `nrfutil-command`. Vale lints the body of any other directive that docutils does not know as prose. Add the directives your project uses.
 
 To check that your configuration loads without warnings, run `vale ls-config`.
 

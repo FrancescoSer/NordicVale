@@ -22,3 +22,8 @@ The supply is 1.8 V to 3.6 V. Use a 1.7-V to 3.6-V operating range.
 Set ``1.8–3.6 V`` in the field.
 
 The UI shows 2:15 PM 12/1/17 – 4:45 PM 4/1/18 as the time stamp.
+
+The scan times are:
+
+* 2.4 GHz - 940 ms
+* 5 GHz - 3640 ms
