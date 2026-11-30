@@ -1,0 +1,64 @@
+extends: substitution
+# NordicExtra: not part of the Nordic TechDocs Style Guide. Do not enable it for Nordic documentation.
+# Every entry comes from the MSWSG A-Z word list and term collections. The Nordic guide has no
+# A-Z word list of its own. The Nordic entries are in Nordic.Terms.
+message: "Prefer '%s' over '%s'."
+link: https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/assembly-language
+  '(?:assembler|machine language)': assembly language
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/computer-device-terms
+  '(?:drive C:|drive C>|C: drive)': drive C
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/ai-bot-terms
+  '(?:internet bot|web robot)': bot
+  '(?:internet bots|web robots)': bots
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/computer-device-terms
+  # ("Don't use wireless phone, cell phone, or cellular phone." Mobile phone and smartphone are allowed.)
+  '(?:cell|cellular|wireless) phone': phone|mobile phone
+  '(?:cell|cellular|wireless) phones': phones|mobile phones
+  'smart phone': smartphone
+  'smart phones': smartphones
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/date-time-terms
+  '24/7': all day, every day|always
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/audiobook
+  'audio(?:-| )book': audiobook
+  'audio(?:-| )books': audiobooks
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/b/backlight
+  'back(?:-| )light': backlight
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/ai-bot-terms
+  # Only the spaced forms: "chatbot" must not match itself.
+  'chat bot': chatbot
+  'chat bots': chatbots
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/computer-device-terms
+  adaptor: adapter
+  adaptors: adapters
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/administer
+  administrate: administer
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/afterward
+  afterwards: afterward
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/alphabetical
+  alphabetic: alphabetical
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/alphanumeric
+  alphanumerical: alphanumeric
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/antialiasing
+  anti-aliasing: antialiasing
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/anti-malware
+  # ("Hyphenate." The old entry went the other way.)
+  antimalware: anti-malware
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/antispyware
+  anti-spyware: antispyware
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/antivirus
+  anti-virus: antivirus
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/appendix-appendices
+  appendixes: appendices
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/ai-bot-terms
+  # ("Don't capitalize as CAAP." The case-sensitive pattern lets CaaP itself pass.)
+  '(?-i:caap|CAAP|Caap)': CaaP
+  conversation-as-a-platform: conversation as a platform
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/keys-keyboard-shortcuts
+  keypress: keystroke
+  keypresses: keystrokes
