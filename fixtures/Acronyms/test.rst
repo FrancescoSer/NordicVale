@@ -22,3 +22,14 @@ The :c:macro:`CONFIG_XYZ` role is skipped, and :ref:`QWERT` too.
 NCSDK-34745: The image fails to boot (DRGN-12345). The image uses SHA-256 hashes.
 
 The nRF Desktop is a :term:`Human Interface Device (HID)`. Each HID report is short.
+
+The HFXO is flagged once per page.
+
+The PDM is used here. The pulse density modulation (PDM) interface is defined too late.
+
+Start the Software-enabled Access Point (SoftAP or SAP) and the Fast Lightweight Processor (FLPR, pronounced "Flipper").
+
+Using the KMU
+=============
+
+The Key Management Unit (KMU) is defined after the heading, so the KMU is fine.

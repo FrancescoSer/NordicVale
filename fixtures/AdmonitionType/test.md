@@ -6,6 +6,9 @@
 !!! tip
     Use a tip for shortcuts.
 
+!!! important
+    Markdown allows tip and important.
+
 !!! attention
     Check the voltage.
 

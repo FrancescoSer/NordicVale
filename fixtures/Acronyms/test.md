@@ -17,3 +17,13 @@ The nRF Connect SDK is the SDK.
 Use `DAFB` when it is code.
 
 NCSDK-34745: The image fails to boot (DRGN-12345). The image uses SHA-256 hashes.
+
+The HFXO is flagged once per page.
+
+The PDM is used here. The pulse density modulation (PDM) interface is defined too late.
+
+Start the Software-enabled Access Point (SoftAP or SAP) and the Fast Lightweight Processor (FLPR, pronounced "Flipper").
+
+## Using the KMU
+
+The Key Management Unit (KMU) is defined after the heading, so the KMU is fine.

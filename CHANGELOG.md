@@ -81,6 +81,8 @@ Nordic is backed by the Nordic guide only. These are now in the separate `Nordic
 
 False positives fixed after a run over the nRF Connect SDK documentation (`main`, November 2026). Each fix has a fixture:
 
+- `AdmonitionType`: Markdown also allows `tip` and `important`. reStructuredText allows only `note`, `caution`, and `warning`, as the guide says. This is a project decision; the guide site itself uses `!!! tip`.
+- `Acronyms`: rewritten as a `script` rule that follows the first-use rule (`acronyms.md:12-14`). It flags only the first use of each acronym on a page, and only when that use is not the spelled-out form `Full Name (ACRONYM)`. The `conditional` rule flagged every use, and accepted a definition anywhere on the page, even after the first use. On the nRF Connect SDK documentation, the alerts go from 13,845 to 3,406. The rule no longer reads headings (`HeadingAcronyms` checks them) or tables. The definition can also be `Full Name (Other or ACRONYM)` or `Full Name (ACRONYM, ...)`.
 - `Acronyms`: does not take the project key of a Jira issue key for an acronym when the key is followed by a colon (`NCSDK-34745: Title`) or is in parentheses (`(NCSDK-34745)`). An identifier such as `SHA-256` is still checked. An acronym that a `:term:` role defines, such as ``:term:`Human Interface Device (HID)` ``, now counts as defined.
 - `Ellipses`: does not flag an ellipsis inside parentheses or brackets, such as `FOO(...)` or `[a, b, ...]`. The guide allows an ellipsis for omitted code.
 - `Glossary`: does not flag `NRF` or `nrf` in a Jira issue key (`NRF91-989`), a macro (`NRF70_ANT_GAIN_2G`), or the value of a command-line option (`--family nrf53`).

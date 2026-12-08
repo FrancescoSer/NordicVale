@@ -185,7 +185,7 @@ Some rules come in pairs:
 - `Foreign` replaces `vs.` with `versus` in running text. `HeadingVersus` asks for `vs.` in headings, as the guide requires.
 - `URLFormat` covers how to write a web address. `LinkText` flags vague link text such as `click here`.
 
-`Acronyms` has exceptions for the acronyms that `acronyms.md` lists as universally recognized (USB, FAQ, URL, LED, RAM, CPU, API) and for dictionary acronyms (acronyms.md:38). It does not exempt GPIO, UART, SPI, and similar terms, because `acronyms.md` says to spell them out on first use on each page.
+`Acronyms` checks the first use of each acronym on a page. It must be the spelled-out form, `Full Name (ACRONYM)`; a definition later on the page does not count. Later uses are not flagged. It reads paragraphs, lists, and admonitions, but not headings (see `HeadingAcronyms`), tables, or code. It is a `script` rule, because a `conditional` rule flags every use and accepts a definition anywhere on the page. It has exceptions for the acronyms that `acronyms.md` lists as universally recognized (USB, FAQ, URL, LED, RAM, CPU, API) and for dictionary acronyms (acronyms.md:38). It does not exempt GPIO, UART, SPI, and similar terms, because `acronyms.md` says to spell them out on first use on each page.
 
 These rules are disabled (`.yml_ignored`) until the style guide resolves a conflict between its pages:
 
@@ -198,7 +198,7 @@ These rules are disabled (`.yml_ignored`) until the style guide resolves a confl
 | `existence` | `Accessibility.yml`, `AdmonitionType.yml`, `Adverbs.yml`, `AltText.yml`, `Apostrophes.yml`, `CodeFormatting.yml`, `ColonMisuse.yml`, `CommaThen.yml`, `CompoundNumbers.yml`, `Condescending.yml`, `ContractionsAvoid.yml`, `Dashes.yml`, `DateFormat.yml`, `DateNumbers.yml`, `DateOrder.yml`, `Ellipses.yml`, `Exclamation.yml`, `FirstPerson.yml`, `FromRange.yml`, `Gender.yml`, `GeneralURL.yml`, `HeadingAcronyms.yml`, `HeadingCodeOnly.yml`, `HeadingColons.yml`, `HeadingDepth.yml`, `HeadingPeriod.yml`, `HeadingPunctuation.yml`, `Hyphens.yml`, `LeadingZero.yml`, `LinkText.yml`, `MonthYearComma.yml`, `Negative.yml`, `NonEnglish.yml`, `NumberWithUnit.yml`, `Ordinal.yml`, `OxfordComma.yml`, `Passive.yml`, `Percentages.yml`, `Plurals.yml`, `PrintReferences.yml`, `PriorReading.yml`, `Quotes.yml`, `RangeTime.yml`, `Semicolon.yml`, `Slang.yml`, `Spacing.yml`, `Suspended.yml`, `TableNotes.yml`, `TrademarkSymbols.yml`, `Vocab.yml`, `We.yml` |
 | `substitution` | `AmericanSpelling.yml`, `CulturallySensitive.yml`, `Foreign.yml`, `GenderBias.yml`, `Glossary.yml`, `GlossaryPreferred.yml`, `HeadingVersus.yml`, `HexPrefix.yml`, `Idioms.yml`, `InformalAbbreviations.yml`, `Shall.yml`, `Terms.yml`, `URLFormat.yml`, `Wordiness.yml` |
 | `capitalization` | `Headings.yml` |
-| `conditional` | `Acronyms.yml` |
+| `script` | `Acronyms.yml` |
 | `occurrence` | `SentenceLength.yml` |
 
 ## Testing
