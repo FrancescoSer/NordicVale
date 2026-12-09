@@ -27,3 +27,5 @@ The scan times are:
 
 * 2.4 GHz - 940 ms
 * 5 GHz - 3640 ms
+
+The cipher modes follow NIST SP 800-38A, and the key agreement follows SP 800-56A.

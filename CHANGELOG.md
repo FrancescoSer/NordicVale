@@ -92,6 +92,7 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Plurals`: does not flag an uppercase `(S)`, as in the protocol names `HTTP(S)` and `CoAP(S)`.
 - `Quotes`: the message also says to use code formatting for a quoted command, file name, path, API call, or system output (`punctuation/quotation-marks.md:27-28`).
 - `RangeTime`: does not flag a spaced hyphen between two values with different units, which is a list separator (`2.4 GHz - 940 ms`).
+- `RangeTime`: does not flag a NIST Special Publication number after `SP`, such as `SP 800-38A`, where the trailing letter is part of the ID and not the unit A (ampere).
 - `Terms`: does not flag `jlink` as the value of a command-line option (`--traits jlink`).
 - `We`: does not flag `us` as the microsecond unit (`600 us`, `(us)`).
 
