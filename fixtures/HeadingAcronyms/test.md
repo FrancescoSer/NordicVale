@@ -25,3 +25,5 @@ Body text.
 Body text with UART and GPIO is not a heading.
 
 ## BH1749 and CC3XX drivers
+
+## Configuring IronSide TE

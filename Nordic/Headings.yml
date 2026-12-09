@@ -29,6 +29,12 @@ exceptions:
   - nRF Cloud Security Services
   - nRF Cloud
   - nRF Util
+  # IronSide Trusted Execution and IronSide Integration Kit. Project decision:
+  # the guide does not list them yet.
+  - IronSide Integration Kit
+  - IronSide TE
+  - IronSide
+  - Trusted Execution
   - nPM PowerUP
   - 'Thingy(?::\d+X?)?'
   - '(?:nRF|nPM)\w* (?:Series|Family)'

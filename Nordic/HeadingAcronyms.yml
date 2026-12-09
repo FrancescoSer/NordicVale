@@ -40,6 +40,9 @@ exceptions:
   - SDK
   # VS from the product name "VS Code" (glossary.md:513, "nRF Connect for VS Code extension").
   - VS
+  # TE from the product name "IronSide TE" (IronSide Trusted Execution). Project
+  # decision: the guide does not list IronSide TE yet.
+  - TE
   # Mode and state names that are not acronyms (glossary.md:522, :526, "OFF mode", "ON mode").
   - OFF
   - ON

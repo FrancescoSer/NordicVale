@@ -86,6 +86,7 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Acronyms`: does not take the project key of a Jira issue key for an acronym when the key is followed by a colon (`NCSDK-34745: Title`) or is in parentheses (`(NCSDK-34745)`). An identifier such as `SHA-256` is still checked. An acronym that a `:term:` role defines, such as ``:term:`Human Interface Device (HID)` ``, now counts as defined.
 - `Ellipses`: does not flag an ellipsis inside parentheses or brackets, such as `FOO(...)` or `[a, b, ...]`. The guide allows an ellipsis for omitted code.
 - `Glossary`: does not flag `NRF` or `nrf` in a Jira issue key (`NRF91-989`), a macro (`NRF70_ANT_GAIN_2G`), or the value of a command-line option (`--family nrf53`).
+- `HeadingAcronyms` and `Headings`: do not flag the product name IronSide TE or IronSide in headings. `Headings` also accepts Trusted Execution, as in IronSide Trusted Execution, and the product name IronSide Integration Kit. This is a project decision; the guide does not list IronSide TE yet.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
 - `OxfordComma`: does not flag a series that starts with `for example`, `including`, `such as`, or a similar phrase as the last item of another series. It flags a series that follows such a phrase. It does not flag `X, Y or not` or two adverbs that end in `-ly`.
 - `Plurals`: does not flag an uppercase `(S)`, as in the protocol names `HTTP(S)` and `CoAP(S)`.
