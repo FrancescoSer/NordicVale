@@ -33,3 +33,8 @@ Then call nrf_cloud_connect() again.
   :tags: [("v1-0-0", "v1.0.0")]
 
   v1-0-0  v1.0.0
+
+.. figure:: signing.png
+   :alt: Application signing: sign.py reads CONFIG_BT and calls bt_enable()
+
+   The signing flow.

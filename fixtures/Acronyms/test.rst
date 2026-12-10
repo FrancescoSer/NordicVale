@@ -33,3 +33,5 @@ Using the KMU
 =============
 
 The Key Management Unit (KMU) is defined after the heading, so the KMU is fine.
+
+IronSide DFU updates the firmware. The PSA Crypto API and PSA Attestation are available. Each PSA key is stored in a slot.

@@ -7,4 +7,7 @@ nonword: true
 tokens:
   # ", then" followed by a verb and its object ("..., then select **OK**", "..., then rebuild the application").
   # Skip a conditional ("If the pin is high, then write ...").
-  - '(?<!(?i:if|when|once) [^.,;:!?]*),\s+then\s+(?!the\b|a\b|an\b)[a-z]+\s+(?=(?:the|a|an|your|its|this|that|these|those|it|them|to|on|in|for|with|from)\b|\*\*|`|[A-Z])'
+  # Skip a verb that ends in -ing or a third-person -s, which continues the same
+  # clause instead of starting a new one ("waiting for X, then reading Y",
+  # "turns off X, then sets Y"). Words that end in -ss, such as press, still match.
+  - '(?<!(?i:if|when|once) [^.,;:!?]*),\s+then\s+(?!the\b|a\b|an\b)(?![a-z]+(?:ing|[^s]s)\b)[a-z]+\s+(?=(?:the|a|an|your|its|this|that|these|those|it|them|to|on|in|for|with|from)\b|\*\*|`|[A-Z])'

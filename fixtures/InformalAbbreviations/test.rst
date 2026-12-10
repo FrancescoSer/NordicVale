@@ -14,3 +14,5 @@ Run ``git clone repo`` and set the ``config`` value.
 See the nRF21540 DB product page.
 
 West is similar to Google's Repo tool.
+
+Connect the probe to the SW-DP port. Update the SW first.

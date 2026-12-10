@@ -11,6 +11,7 @@ Feature: InformalAbbreviations
             test.md:5:11:Nordic.InformalAbbreviations:Use 'repository' instead of 'repo'.
             test.md:5:29:Nordic.InformalAbbreviations:Use 'documentation' instead of 'docs'.
             test.md:5:44:Nordic.InformalAbbreviations:Use 'configuration' instead of 'config'.
+            test.md:17:49:Nordic.InformalAbbreviations:Use 'software' instead of 'SW'.
             test.rst:4:12:Nordic.InformalAbbreviations:Use 'firmware' instead of 'FW'.
             test.rst:4:23:Nordic.InformalAbbreviations:Use 'hardware' instead of 'HW'.
             test.rst:4:37:Nordic.InformalAbbreviations:Use 'software' instead of 'SW'.
@@ -18,4 +19,5 @@ Feature: InformalAbbreviations
             test.rst:6:11:Nordic.InformalAbbreviations:Use 'repository' instead of 'repo'.
             test.rst:6:29:Nordic.InformalAbbreviations:Use 'documentation' instead of 'docs'.
             test.rst:6:44:Nordic.InformalAbbreviations:Use 'configuration' instead of 'config'.
+            test.rst:18:49:Nordic.InformalAbbreviations:Use 'software' instead of 'SW'.
             """

@@ -13,7 +13,8 @@ tokens:
   # An acronym definition in parentheses, such as "(UART)" or "(Bluetooth LE)".
   - '\((?:[\w®]+ )*[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*s?\)'
   # Any acronym of two or more capital letters, also with digits (I2C) and a plural s.
-  - '\b[A-Z][A-Z0-9]*[A-Z][A-Z0-9]*s?\b'
+  # Not part of a product name: IronSide DFU, PSA Crypto, PSA Attestation.
+  - '\b(?<!\bIronSide )(?!PSA (?:Crypto|Attestation)\b)[A-Z][A-Z0-9]*[A-Z][A-Z0-9]*s?\b'
 exceptions:
   # Part numbers and part families are names, not acronyms, for example BH1749,
   # PAW3212, BME68X, and CC3XX.
@@ -43,6 +44,8 @@ exceptions:
   # TE from the product name "IronSide TE" (IronSide Trusted Execution). Project
   # decision: the guide does not list IronSide TE yet.
   - TE
+  # CRACEN, the name of the Nordic cryptographic accelerator. Project decision.
+  - CRACEN
   # Mode and state names that are not acronyms (glossary.md:522, :526, "OFF mode", "ON mode").
   - OFF
   - ON

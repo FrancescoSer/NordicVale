@@ -6,6 +6,8 @@ message: "Format '%s' as code."
 link: https://nordicplayground.github.io/techdocs-style-guide/punctuation/quotation-marks/#do-not-use-quotation-marks
 level: warning
 nonword: true
+# Not in image alt text, which cannot contain code formatting.
+scope: ~alt
 tokens:
   # Kconfig options.
   - '\bCONFIG_[A-Z0-9_]+(?:=\w+)?'

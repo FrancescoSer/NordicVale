@@ -27,3 +27,11 @@ Body text with UART and GPIO is not a heading.
 ## BH1749 and CC3XX drivers
 
 ## Configuring IronSide TE
+
+## IronSide DFU updates
+
+## PSA Crypto and PSA Attestation services
+
+## CRACEN priority
+
+## Entering DFU mode

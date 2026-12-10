@@ -35,6 +35,10 @@ exceptions:
   - IronSide TE
   - IronSide
   - Trusted Execution
+  # Arm PSA API names and the Nordic CRACEN peripheral. Project decision.
+  - PSA Crypto
+  - PSA Attestation
+  - CRACEN
   - nPM PowerUP
   - 'Thingy(?::\d+X?)?'
   - '(?:nRF|nPM)\w* (?:Series|Family)'

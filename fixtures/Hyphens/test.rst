@@ -22,3 +22,5 @@ The resistor is 10-kΩ. The supply voltages are 1.8-V and 3.3-V.
 Use a 10-kΩ resistor and a 1.8-V supply. The resistor is 10 kΩ.
 
 Run ``pre-build`` and :ref:`non-secure` first.
+
+Re-sign the image. A tool that re-signs the image keeps the counter, and re-signing is fast. Do not re-format the file.

@@ -9,9 +9,10 @@ ignorecase: false
 action:
   name: replace
 swap:
-  FW: firmware
-  HW: hardware
-  SW: software
+  # Not part of a hyphenated acronym, such as SW-DP (Serial Wire Debug Port).
+  'FW(?!-[A-Z])': firmware
+  'HW(?!-[A-Z])': hardware
+  'SW(?!-[A-Z])': software
   '(?<!\bnRF\w+ )DB': database
   # Not the name of Google's Repo tool.
   '[Rr]epo(?! tool\b)': repository

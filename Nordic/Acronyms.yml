@@ -59,6 +59,10 @@ script: |
     e := m[0].end
     if seen[w] || exceptions[w] { continue }
     rest := scope[e:(e + 12 < n ? e + 12 : n)]
+    // Product names: IronSide DFU, PSA Crypto, and PSA Attestation (project decision).
+    // Another use of DFU or PSA is still checked.
+    if w == "DFU" && text.has_suffix(scope[(b > 9 ? b - 9 : 0):b], "IronSide ") { continue }
+    if w == "PSA" && text.re_match(`^ (?:Crypto|Attestation)\b`, rest) { continue }
     if text.re_match(`^-[0-9]+:`, rest) { continue }
     if b > 0 && scope[b-1:b] == "(" && text.re_match(`^-[0-9]+\)`, rest) { continue }
     seen[w] = true

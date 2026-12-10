@@ -8,4 +8,6 @@ link: https://nordicplayground.github.io/techdocs-style-guide/numbers/#numbers-i
 level: warning
 nonword: true
 tokens:
-  - '\b\d{1,2}/\d{1,2}/(?:\d{4}|\d{2})\b'
+  # The day and the month are 1 to 31, so a list of values such as 32/48/64 is not a
+  # date. Not part of a longer list of values separated by slashes.
+  - '(?<![\d/])\b(?:0?[1-9]|[12]\d|3[01])/(?:0?[1-9]|[12]\d|3[01])/(?:\d{4}|\d{2})\b(?!/\d)'

@@ -167,7 +167,9 @@ swap:
   '[Pp]in[- ]out': pinout
   '[Pp]in[- ]outs': pinouts
   # glossary.md:549, "power-fail comparator (n.) Spelling: Use a hyphen and do not capitalize."
-  '[Pp]ower fail comparator|Power-[Ff]ail [Cc]omparator|power-fail Comparator': power-fail comparator
+  # Not "Power-fail comparator", where the first word takes a capital letter at the
+  # start of a sentence or a table cell.
+  '[Pp]ower fail comparator|[Pp]ower-Fail [Cc]omparator|[Pp]ower-fail Comparator': power-fail comparator
   # glossary.md:550, "power-on reset (n.) Spelling: Modifier hyphenated".
   '[Pp]ower on reset': power-on reset
   # glossary.md:551, "Usually no hyphen after the prefix pre-. Examples: prescaler, prescaling".

@@ -84,16 +84,24 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `AdmonitionType`: Markdown also allows `tip` and `important`. reStructuredText allows only `note`, `caution`, and `warning`, as the guide says. This is a project decision; the guide site itself uses `!!! tip`.
 - `Acronyms`: rewritten as a `script` rule that follows the first-use rule (`acronyms.md:12-14`). It flags only the first use of each acronym on a page, and only when that use is not the spelled-out form `Full Name (ACRONYM)`. The `conditional` rule flagged every use, and accepted a definition anywhere on the page, even after the first use. On the nRF Connect SDK documentation, the alerts go from 13,845 to 3,406. The rule no longer reads headings (`HeadingAcronyms` checks them) or tables. The definition can also be `Full Name (Other or ACRONYM)` or `Full Name (ACRONYM, ...)`.
 - `Acronyms`: does not take the project key of a Jira issue key for an acronym when the key is followed by a colon (`NCSDK-34745: Title`) or is in parentheses (`(NCSDK-34745)`). An identifier such as `SHA-256` is still checked. An acronym that a `:term:` role defines, such as ``:term:`Human Interface Device (HID)` ``, now counts as defined.
+- `CodeFormatting`: does not check image alt text, which cannot contain code formatting.
+- `CommaThen`: does not flag a verb that ends in `-ing` or a third-person `-s` after `, then`, which continues the same clause (`waiting for X, then reading Y`, `turns off X, then sets Y`).
+- `DateOrder`: does not flag a list of values such as `32/48/64`. The day and the month must be 1 to 31.
 - `Ellipses`: does not flag an ellipsis inside parentheses or brackets, such as `FOO(...)` or `[a, b, ...]`. The guide allows an ellipsis for omitted code.
 - `Glossary`: does not flag `NRF` or `nrf` in a Jira issue key (`NRF91-989`), a macro (`NRF70_ANT_GAIN_2G`), or the value of a command-line option (`--family nrf53`).
+- `GlossaryPreferred`: does not flag `Power-fail comparator` with a capital letter at the start of a sentence or a table cell.
 - `HeadingAcronyms` and `Headings`: do not flag the product name IronSide TE or IronSide in headings. `Headings` also accepts Trusted Execution, as in IronSide Trusted Execution, and the product name IronSide Integration Kit. This is a project decision; the guide does not list IronSide TE yet.
+- `Acronyms`, `HeadingAcronyms`, and `Headings`: do not flag the product names IronSide DFU, PSA Crypto, and PSA Attestation, or the peripheral name CRACEN. Another use of DFU or PSA, such as `PSA key`, is still checked. This is a project decision.
+- `Hyphens`: does not flag a `re-` word that means something else without the hyphen, such as `re-sign` (resign) or `re-cover` (recover). The guide allows a hyphen to prevent ambiguity.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
+- `InformalAbbreviations`: does not flag `FW`, `HW`, or `SW` in a hyphenated acronym, such as `SW-DP` (Serial Wire Debug Port).
 - `OxfordComma`: does not flag a series that starts with `for example`, `including`, `such as`, or a similar phrase as the last item of another series. It flags a series that follows such a phrase. It does not flag `X, Y or not` or two adverbs that end in `-ly`.
 - `Plurals`: does not flag an uppercase `(S)`, as in the protocol names `HTTP(S)` and `CoAP(S)`.
 - `Quotes`: the message also says to use code formatting for a quoted command, file name, path, API call, or system output (`punctuation/quotation-marks.md:27-28`).
 - `RangeTime`: does not flag a spaced hyphen between two values with different units, which is a list separator (`2.4 GHz - 940 ms`).
 - `RangeTime`: does not flag a NIST Special Publication number after `SP`, such as `SP 800-38A`, where the trailing letter is part of the ID and not the unit A (ampere).
 - `Terms`: does not flag `jlink` as the value of a command-line option (`--traits jlink`).
+- `Terms`: no longer rewrites `KB` (1024 bytes) or `kb` (1000 bits) to `kB`. This follows the guide update in techdocs-style-guide PR #29, which allows kB, KB, and KiB when they match the value. Rules for byte units follow when the guide releases the update.
 - `We`: does not flag `us` as the microsecond unit (`600 us`, `(us)`).
 
 `Acronyms` does not exempt GPIO, UART, SPI, PWM, ADC, DMA, RTC, or TWI. `acronyms.md:207-210` says to spell out technical terms such as GPIO, UART, and SPI on first use on each page. A list of well-known acronyms that do not need spelling out has been proposed to the guide owners.

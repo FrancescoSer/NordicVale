@@ -42,3 +42,15 @@ Configuring IronSide TE
 =======================
 
 See the `guide document <Golioth Firmware SDK NCS doc_>`_ for details.
+
+IronSide DFU updates
+====================
+
+PSA Crypto and PSA Attestation services
+=======================================
+
+CRACEN priority
+===============
+
+Entering DFU mode
+=================

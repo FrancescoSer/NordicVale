@@ -54,6 +54,7 @@ Feature: GlossaryPreferred
             test.md:35:11:Nordic.GlossaryPreferred:Prefer 'Series' over 'series'.
             test.md:35:33:Nordic.GlossaryPreferred:Prefer 'Series' over 'series'.
             test.md:35:79:Nordic.GlossaryPreferred:Prefer 'nRF Connect SDK Add-ons' over 'nRF Connect SDK add-ons'.
+            test.md:41:3:Nordic.GlossaryPreferred:Prefer 'power-fail comparator' over 'Power-Fail Comparator'.
             test.rst:4:1:Nordic.GlossaryPreferred:Prefer 'blink smoothly' over 'Softblink'.
             test.rst:4:31:Nordic.GlossaryPreferred:Prefer 'blinking smoothly' over 'soft-blinking'.
             test.rst:6:10:Nordic.GlossaryPreferred:Prefer 'regulator' over 'converter'.
@@ -104,4 +105,5 @@ Feature: GlossaryPreferred
             test.rst:36:11:Nordic.GlossaryPreferred:Prefer 'Series' over 'series'.
             test.rst:36:33:Nordic.GlossaryPreferred:Prefer 'Series' over 'series'.
             test.rst:36:79:Nordic.GlossaryPreferred:Prefer 'nRF Connect SDK Add-ons' over 'nRF Connect SDK add-ons'.
+            test.rst:45:3:Nordic.GlossaryPreferred:Prefer 'power-fail comparator' over 'Power-Fail Comparator'.
             """

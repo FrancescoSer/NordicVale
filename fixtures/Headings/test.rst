@@ -42,3 +42,12 @@ About IronSide Trusted Execution
 
 IronSide Integration Kit quick start
 ************************************
+
+PSA Crypto service
+******************
+
+PSA Attestation
+***************
+
+CRACEN priority during a call
+*****************************

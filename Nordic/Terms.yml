@@ -16,9 +16,10 @@ swap:
   # rule is ignorecase, so these entries also rewrote bit units (Kb kilobit, Mb megabit,
   # Gb gigabit, Tb terabit, Pb, Eb, Zb) and GBps (gigabytes per second) to the byte unit.
   # (?-i:) makes the unit entries case-sensitive and leaves the bit forms alone.
-  # kB not kb, not in a link or a path. Bug fix: a period that ends the sentence no
-  # longer stops the match (only a period followed by a word character does).
-  '(?<![\w/\.-])(?-i:kb|KB)(?![\w-]|\.\w)': kB
+  # KB (1024 bytes) and kb (1000 bits) are no longer rewritten to kB. Project
+  # decision, aligned with the guide update in techdocs-style-guide PR #29: kB, KB,
+  # and KiB are all allowed when they match the value. New rules for byte units
+  # follow when the guide releases the update.
   '(?-i:mb|mB)': MB
   '(?-i:gb|gB)': GB
   '(?-i:tb|tB)': TB

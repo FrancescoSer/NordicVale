@@ -38,3 +38,9 @@ The nRF52 series and the nRF54L series. The nRF52 Series is fine. Install the nR
 Do not flag ``filename``, ``sync``, or ``hex file`` in code.
 
 Do not flag :ref:`filename` or :c:func:`sync` in a role.
+
++-----------------------+----------+
+| Power-fail comparator | Enabled  |
++-----------------------+----------+
+| Power-Fail Comparator | Disabled |
++-----------------------+----------+

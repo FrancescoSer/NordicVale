@@ -35,3 +35,7 @@ Join the WiFi network. The Wi-Fi network is fine. Use a work-around. Send the ZI
 The nRF52 series and the nRF54L series. The nRF52 Series is fine. Install the nRF Connect SDK add-ons.
 
 Do not flag `filename`, `sync`, or `hex file` in code.
+
+| Power-fail comparator | Enabled |
+|---|---|
+| Power-Fail Comparator | Disabled |
