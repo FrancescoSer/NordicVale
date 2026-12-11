@@ -14,6 +14,9 @@ match: $sentence
 indicators:
   - ':'
 exceptions:
+  # A section number at the start of a heading, such as "1 Introduction" or
+  # "3.2.1 Adding data". The word after the number is the first word.
+  - '^\d+(?:\.\d+)*\.? [A-Z][\w-]*'
   # Nordic company, product, and app names (product-names.md, trademarks.md).
   - Nordic Semiconductor
   - Nordic

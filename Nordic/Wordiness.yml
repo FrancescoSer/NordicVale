@@ -126,7 +126,9 @@ swap:
   # --- MSWSG list, under redundancies.md:124 ---
   # List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences
   # "eliminate" is not here: redundancies.md:22 and :29 use it as the concise form.
-  (?:extract|take away): remove
+  # "extract" is not here: it is the technical term in "extract the public key"
+  # and in algorithm names such as HKDF-Extract.
+  take away: remove
   (?:inform|let me know): tell
   (?:utilize|make use of): use
   # Also writing-tips/jargon.md:84, :85, :86, :92, :98 ("in addition: also", "in order to: to", "prior to: before", "utilize: use").

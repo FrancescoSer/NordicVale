@@ -13,7 +13,12 @@ extends: script
 # Processor (FLPR, pronounced ...)" also count.
 #
 # Not checked: the project key of a Jira issue key, written as "NCSDK-34745: Title"
-# or "(NCSDK-34745)". Other forms, such as SHA-256 or EUI-64, are checked.
+# or "(NCSDK-34745)".
+#
+# An acronym joined to other capitals by hyphens is one term, for example CTRL-AP.
+# The rule checks the whole term, so "control access port (CTRL-AP)" is a
+# definition. A term with a number part, such as SHA-256, ML-DSA-65, or EUI-64,
+# is the name of an algorithm or a standard, like a part number, and is not checked.
 #
 # Script rules use Go regular expressions (no lookbehind). Vale places a match
 # in this scope by searching for its text, so the match includes the words on
@@ -65,14 +70,33 @@ script: |
     w := m[0].text
     b := m[0].begin
     e := m[0].end
+    // Jira project keys: "NCSDK-34745: Title" and "(NCSDK-34745)".
+    jira := scope[e:(e + 12 < n ? e + 12 : n)]
+    if text.re_match(`^-[0-9]+:`, jira) { continue }
+    if b > 0 && scope[b-1:b] == "(" && text.re_match(`^-[0-9]+\)`, jira) { continue }
+    // A hyphenated term of capitals and digits, such as CTRL-AP or SHA-256, is one term.
+    tb := b
+    for tb > 0 && text.re_match(`^[A-Z0-9-]$`, scope[tb-1:tb]) { tb = tb - 1 }
+    te := e
+    for te < n && text.re_match(`^[A-Z0-9-]$`, scope[te:te+1]) { te = te + 1 }
+    for tb < b && scope[tb:tb+1] == "-" { tb = tb + 1 }
+    for te > e && scope[te-1:te] == "-" { te = te - 1 }
+    if tb < b || te > e {
+      if (tb == 0 || !text.re_match(`^\w$`, scope[tb-1:tb])) && (te == n || !text.re_match(`^\w$`, scope[te:te+1])) {
+        term := scope[tb:te]
+        // Algorithm and standard names with a number part: SHA-256, ML-DSA-65, EUI-64.
+        if text.re_match(`(?:^|-)[0-9]`, term) { continue }
+        w = term
+        b = tb
+        e = te
+      }
+    }
     if seen[w] || exceptions[w] { continue }
     rest := scope[e:(e + 12 < n ? e + 12 : n)]
     // Product names: IronSide DFU, PSA Crypto, and PSA Attestation (project decision).
     // Another use of DFU or PSA is still checked.
     if w == "DFU" && text.has_suffix(scope[(b > 9 ? b - 9 : 0):b], "IronSide ") { continue }
     if w == "PSA" && text.re_match(`^ (?:Crypto|Attestation)\b`, rest) { continue }
-    if text.re_match(`^-[0-9]+:`, rest) { continue }
-    if b > 0 && scope[b-1:b] == "(" && text.re_match(`^-[0-9]+\)`, rest) { continue }
     seen[w] = true
 
     // Defined here: "Full Name (ACRONYM)", "Full Name (Other or ACRONYM)",

@@ -51,3 +51,12 @@ PSA Attestation
 
 CRACEN priority during a call
 *****************************
+
+1 Introduction
+**************
+
+3.2.1 Adding the UICR data
+**************************
+
+4 Programming Flow
+******************

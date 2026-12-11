@@ -32,3 +32,5 @@ The pin serves as a means of input. The fact that the link failed is logged.
 Despite the fact that the link failed, the board runs. With regard to power, see the guide.
 
 The pin is actually basically fine.
+
+Extract the public key with HKDF-Extract, then take away the cable.

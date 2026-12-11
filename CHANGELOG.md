@@ -97,6 +97,9 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Acronyms`: do not flag the acronyms that are standard in embedded development: GPIO, UART, SPI, TWI, PWM, ADC, DMA, and RTC (`acronyms.md:25`, guide main branch). Also do not flag ISR, MPU, SRAM, RTOS, NVIC, LDO, ECC, HMAC, CMAC, NVM, and RRAM. This is a project decision.
 - `GlossaryPreferred`: do not flag "lifecycle", the term that the Arm and PSA specifications use, for example "lifecycle state". "life-cycle" is still flagged, and so is "Lifecycle" in the middle of a sentence, except in the PSA terms "PRoT Security Lifecycle", "Debug Lifecycle state", "Root of Trust Lifecycle state", and "RECOVERABLE_PSA_ROT_DEBUG Lifecycle state". This is a project decision.
 - `Lifecycle`: new rule. "lifecycle" and "life cycle" are both allowed, but not in the same document (glossary.md:474). Vale checks one file at a time, so the rule cannot check a whole documentation set.
+- `Headings`: do not treat a section number at the start of a heading, such as `1 Introduction` or `3.2.1 Adding data`, as the first word.
+- `Acronyms`: check an acronym joined to other capitals by hyphens as one term, for example CTRL-AP, so that "control access port (CTRL-AP)" counts as a definition. Do not check terms with a number part, such as SHA-256, ML-DSA-65, or EUI-64, which are algorithm and standard names.
+- `Wordiness`: do not suggest "remove" for "extract", which is the technical term in "extract the public key" and in HKDF-Extract.
 - `Hyphens`: does not flag a `re-` word that means something else without the hyphen, such as `re-sign` (resign) or `re-cover` (recover). The guide allows a hyphen to prevent ambiguity.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
 - `InformalAbbreviations`: does not flag `FW`, `HW`, or `SW` in a hyphenated acronym, such as `SW-DP` (Serial Wire Debug Port).
