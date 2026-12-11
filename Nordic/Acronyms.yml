@@ -1,165 +1,91 @@
-extends: conditional
-message: "'%s' has no definition."
-link: https://docs.microsoft.com/en-us/style-guide/acronyms
+extends: script
+# Source: acronyms.md:12, "Write every product name, feature name, and technical term in
+# full on its first use on each page, with the acronym in parentheses."
+# Source: acronyms.md:14, "Full Name (ACRONYM) on first use, then ACRONYM for subsequent uses."
+#
+# The rule reads the body text of the page (scope: summary): paragraphs, lists, and
+# admonitions, but not headings, tables, or code. HeadingAcronyms checks headings.
+# Only the first use of each acronym on the page is checked. It must be the
+# spelled-out form, "Full Name (ACRONYM)". A definition later on the page does
+# not count. The full name can contain lowercase words, hyphens, slashes, and
+# symbols (acronyms.md:54), for example "general-purpose input/output (GPIO)".
+# "Software-enabled Access Point (SoftAP or SAP)" and "Fast Lightweight
+# Processor (FLPR, pronounced ...)" also count.
+#
+# Not checked: the project key of a Jira issue key, written as "NCSDK-34745: Title"
+# or "(NCSDK-34745)". Other forms, such as SHA-256 or EUI-64, are checked.
+#
+# Script rules use Go regular expressions (no lookbehind). Vale places a match
+# in this scope by searching for its text, so the match includes the words on
+# either side of the acronym. Without them, the alert could land on an earlier
+# use of the acronym in a heading or code.
+message: "Spell out '%s' on its first use on the page, with the acronym in parentheses."
+link: https://nordicplayground.github.io/techdocs-style-guide/acronyms/#first-use-rule
 level: suggestion
-ignorecase: false
-# Ensures that the existence of 'first' implies the existence of 'second'.
-first: '\b([A-Z]{3,5})\b'
-second: '(?:\b[A-Z][a-z]+ )+\(([A-Z]{3,5})\)'
-# ... with the exception of these:
-exceptions:
-  - ACME
-  - ADAC
-  - AES
-  - AMP
-  - API
-  - APIs
-  - APB
-  - ARM
-  - ASP
-  - BICR
-  - CBOR
-  - CCM
-  - CDDL
-  - CLI
-  - CLK
-  - COEX
-  - COM
-  - CPU
-  - CPUs
-  - CSN
-  - CSS
-  - CTRL
-  - CSV
-  - DEBUG
-  - DFU
-  - DK
-  - DMA
-  - DOM
-  - DPI
-  - DTS
-  - DVFS
-  - ESB
-  - EXMIF
-  - FAQ
-  - FLPR
-  - GCC
-  - GDB
-  - GET
-  - GND
-  - GPIO
-  - GPU
-  - GRTC
-  - GTK
-  - GUI
-  - HCI
-  - HEX
-  - HFXO
-  - HOST
-  - HTML
-  - HSFLL
-  - HSFLLs
-  - HTTP
-  - HTTPS
-  - ICMsg
-  - ICBMsg
-  - ID
-  - IDE
-  - IEEE
-  - IETF
-  - IPC
-  - IRQ
-  - ISR
-  - JAR
-  - JSON
-  - JSX
-  - LCS
-  - LESS
-  - LFCLK
-  - LFXO
-  - LLDB
-  - MAC
-  - MCU
-  - MIPI
-  - MPC
-  - MPI
-  - MRAM
-  - NCS
-  - NET
-  - NFC
-  - NOTE
-  - NSC
-  - NVDA
-  - NVM
-  - OEM
-  - OSS
-  - PATH
-  - PCA
-  - PCB
-  - PDF
-  - PHP
-  - POST
-  - PPR
-  - PRO
-  - PSA
-  - PUF
-  - RAM
-  - RAW
-  - REPL
-  - RESET
-  - RFC
-  - RISC
-  - RMA
-  - RoT
-  - ROM
-  - RSA
-  - RTOS
-  - SAADC
-  - SCFW
-  - SCM
-  - SCSS
-  - SDFW
-  - SDK
-  - SDRFW
-  - SDROM
-  - SMP
-  - SoC
-  - SPI
-  - SPIS
-  - SPU
-  - SQL
-  - SSF
-  - SSH
-  - SSL
-  - SUIT
-  - SVG
-  - SVD
-  - SWD
-  - SWJ
-  - SYSCTRL
-  - TCP
-  - TTP
-  - UART
-  - UARTE
-  - UARTE120
-  - UICR
-  - URI
-  - URIs
-  - URL
-  - USB
-  - USBHS
-  - UTF
-  - UUID
-  - VBUS
-  - VCOM
-  - VDD
-  - VDDH
-  - VEVIF
-  - VID
-  - VPR
-  - VPRs
-  - VSC
-  - XML
-  - XSS
-  - YAML
-  - ZIP
+scope: summary
+script: |
+  text := import("text")
+  matches := []
+
+  exception_list := [
+    // Universally recognized acronyms. Source: acronyms.md:22, "USB, FAQ, URL, LED, RAM, CPU, API".
+    "API", "CPU", "FAQ", "LED", "RAM", "URL", "USB",
+    // Part of the product name "nRF Connect SDK", which is never abbreviated further.
+    // Source: product-names.md:97, "Subsequent references: The nRF Connect SDK, the SDK".
+    "SDK",
+    // General computing and industry-standard acronyms that dictionaries list.
+    // Source: acronyms.md:38, "If an acronym is listed in The American Heritage Dictionary,
+    // it can be used without further explanation."
+    "AES", "ASCII", "CLI", "CSS", "CSV", "DOM", "GCC", "GDB", "GPU", "GUI",
+    "HTML", "HTTP", "HTTPS", "IDE", "IEEE", "IETF", "JSON", "LLDB", "OEM", "PDF",
+    "PHP", "RFC", "ROM", "RSA", "SQL", "SSH", "SSL", "SVG", "TCP", "URI",
+    "UTF", "UUID", "XML", "YAML",
+    // Word-like tokens. These are written in capitals but are not acronyms that need a
+    // definition: HTTP methods (GET, POST), environment variables and file formats
+    // (PATH, HEX, ZIP), admonition labels (NOTE), register, task, and state names
+    // (RESET, STOP, IDLE, OFF, from glossary.md:384, :522, :600, :614), product or
+    // placeholder names (ACME, NET from .NET, PRO), and COM ports.
+    "ACME", "COM", "DEBUG", "GET", "HEX", "HOST", "IDLE", "LESS", "NET", "NOTE",
+    "OFF", "PATH", "POST", "PRO", "RAW", "RESET", "STOP", "ZIP"
+  ]
+  exceptions := {}
+  for x in exception_list { exceptions[x] = true }
+
+  seen := {}
+  n := len(scope)
+  for m in text.re_find(`\b[A-Z]{3,5}\b`, scope, -1) {
+    w := m[0].text
+    b := m[0].begin
+    e := m[0].end
+    if seen[w] || exceptions[w] { continue }
+    rest := scope[e:(e + 12 < n ? e + 12 : n)]
+    // Product names: IronSide DFU, PSA Crypto, and PSA Attestation (project decision).
+    // Another use of DFU or PSA is still checked.
+    if w == "DFU" && text.has_suffix(scope[(b > 9 ? b - 9 : 0):b], "IronSide ") { continue }
+    if w == "PSA" && text.re_match(`^ (?:Crypto|Attestation)\b`, rest) { continue }
+    if text.re_match(`^-[0-9]+:`, rest) { continue }
+    if b > 0 && scope[b-1:b] == "(" && text.re_match(`^-[0-9]+\)`, rest) { continue }
+    seen[w] = true
+
+    // Defined here: "Full Name (ACRONYM)", "Full Name (Other or ACRONYM)",
+    // or "Full Name (ACRONYM, ...)".
+    defined := false
+    pre := scope[(b > 60 ? b - 60 : 0):b]
+    i := text.last_index(pre, "(")
+    if i > 0 && text.re_match(`[\w®/.+-] $`, pre[:i]) {
+      inside := pre[i+1:]
+      after := scope[e:(e + 1 < n ? e + 1 : n)]
+      if (inside == "" || text.re_match(`^[\w-]+ or $`, inside)) && (after == ")" || after == ",") {
+        defined = true
+      }
+    }
+    if defined { continue }
+
+    cb := b
+    lb := text.re_find(`\S+[ \t]+$`, scope[(b > 40 ? b - 40 : 0):b], 1)
+    if lb != undefined { cb = b - len(lb[0][0].text) }
+    ce := e
+    la := text.re_find(`^[ \t]+\S+`, scope[e:(e + 40 < n ? e + 40 : n)], 1)
+    if la != undefined { ce = e + len(la[0][0].text) }
+    matches = append(matches, {begin: cb, end: ce, message: "Spell out '" + w + "' on its first use on the page, with the acronym in parentheses."})
+  }
