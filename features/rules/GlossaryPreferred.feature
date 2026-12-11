@@ -34,8 +34,9 @@ Feature: GlossaryPreferred
             test.md:23:46:Nordic.GlossaryPreferred:Prefer 'file system' over 'filesystem'.
             test.md:23:66:Nordic.GlossaryPreferred:Prefer 'hardcoded' over 'hard-coded'.
             test.md:25:16:Nordic.GlossaryPreferred:Prefer 'Internet' over 'internet'.
-            test.md:25:58:Nordic.GlossaryPreferred:Prefer 'life cycle' over 'life-cycle'.
-            test.md:25:76:Nordic.GlossaryPreferred:Prefer 'pinout' over 'pin out'.
+            test.md:25:58:Nordic.GlossaryPreferred:Prefer 'lifecycle' or 'life cycle' over 'life-cycle'.
+            test.md:25:139:Nordic.GlossaryPreferred:Prefer 'lifecycle' over 'Lifecycle'.
+            test.md:25:209:Nordic.GlossaryPreferred:Prefer 'pinout' over 'pin out'.
             test.md:27:7:Nordic.GlossaryPreferred:Prefer 'pull-up' over 'pullup'.
             test.md:27:20:Nordic.GlossaryPreferred:Prefer 'pull-up' over 'pull up'.
             test.md:27:69:Nordic.GlossaryPreferred:Prefer 'set up' or 'setup' over 'set-up'.
@@ -85,8 +86,9 @@ Feature: GlossaryPreferred
             test.rst:24:46:Nordic.GlossaryPreferred:Prefer 'file system' over 'filesystem'.
             test.rst:24:66:Nordic.GlossaryPreferred:Prefer 'hardcoded' over 'hard-coded'.
             test.rst:26:16:Nordic.GlossaryPreferred:Prefer 'Internet' over 'internet'.
-            test.rst:26:58:Nordic.GlossaryPreferred:Prefer 'life cycle' over 'life-cycle'.
-            test.rst:26:76:Nordic.GlossaryPreferred:Prefer 'pinout' over 'pin out'.
+            test.rst:26:58:Nordic.GlossaryPreferred:Prefer 'lifecycle' or 'life cycle' over 'life-cycle'.
+            test.rst:26:139:Nordic.GlossaryPreferred:Prefer 'lifecycle' over 'Lifecycle'.
+            test.rst:26:209:Nordic.GlossaryPreferred:Prefer 'pinout' over 'pin out'.
             test.rst:28:7:Nordic.GlossaryPreferred:Prefer 'pull-up' over 'pullup'.
             test.rst:28:20:Nordic.GlossaryPreferred:Prefer 'pull-up' over 'pull up'.
             test.rst:28:69:Nordic.GlossaryPreferred:Prefer 'set up' or 'setup' over 'set-up'.

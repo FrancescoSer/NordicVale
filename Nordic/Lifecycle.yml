@@ -1,0 +1,9 @@
+extends: consistency
+# Source: glossary.md:474, "lifecycle (n.), life cycle (n.)": both spellings are allowed, but not in the same document.
+message: "Do not mix 'lifecycle' and 'life cycle' in the same document. Use one spelling: the upstream spelling, or your choice."
+link: https://nordicplayground.github.io/techdocs-style-guide/glossary/#list-of-terms
+level: warning
+ignorecase: false
+scope: text
+either:
+  '\blife cycles?\b': '\blifecycles?\b'
