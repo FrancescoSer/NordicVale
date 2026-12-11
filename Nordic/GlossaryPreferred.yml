@@ -131,9 +131,17 @@ swap:
   # glossary.md:461, "keyword (n., mod.) Spelling: One word."
   '[Kk]ey-word': keyword
   '[Kk]ey-words': keywords
-  # glossary.md:471, "life cycle (n.)".
-  '[Ll]ife-?cycle': life cycle
-  '[Ll]ife-?cycles': life cycles
+  # glossary.md:471, "life cycle (n.)". The one-word "lifecycle" is not flagged:
+  # the Arm and PSA specifications use it, for example "lifecycle state".
+  # Project decision. It takes a capital L only at the start of a sentence or a
+  # heading (capitalization.md:23, "Capitalize the first word of any sentence, heading").
+  # The PSA lifecycle terms keep their capital L: PRoT Security Lifecycle, Debug
+  # Lifecycle state, Root of Trust Lifecycle state, and RECOVERABLE_PSA_ROT_DEBUG
+  # Lifecycle state (Arm Platform Security Model and PSA Secure Storage API).
+  '[Ll]ife-cycle': lifecycle|life cycle
+  '[Ll]ife-cycles': lifecycles|life cycles
+  '(?<=[A-Za-z] )(?<!PRoT Security |Debug |of Trust |_DEBUG )Lifecycle': lifecycle
+  '(?<=[A-Za-z] )Lifecycles': lifecycles
   # glossary.md:472, "link-local (mod.) Spelling: lowercase, with a hyphen."
   '[Ll]ink local|Link-Local': link-local
   # glossary.md:477, "to log in to (v.) login (n., mod.)".
