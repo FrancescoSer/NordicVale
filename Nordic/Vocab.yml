@@ -1,22 +1,16 @@
 extends: existence
-message: "Verify your use of '%s' with the A-Z word list."
-link: 'https://docs.microsoft.com/en-us/style-guide'
+# Source: content-structure/cross-references.md:120, "Do not use spatial references like 'above'".
+# Source: acronyms.md:236, "Ensure vs. Insure vs. Assure".
+# Source: writing-tips/bias-free-communication.md:18, "Do not use he, him, his, she, her, or hers in generic references."
+# Each word is correct only in some contexts, so the rule only asks the writer to check it.
+# The words that come only from the MSWSG A-Z word list are in NordicExtra.Vocab.
+message: "Verify your use of '%s'. This word is correct only in some contexts."
+link: https://nordicplayground.github.io/techdocs-style-guide/glossary/#list-of-terms
 level: suggestion
 ignorecase: true
 tokens:
   - above
-  - accessible
-  - actionable
-  - against
-  - alarm
-  - alert
-  - alias
-  - and/or
-  - as well as
   - assure
-  - author
-  - avg
-  - beta
   - he
   - insure
   - she

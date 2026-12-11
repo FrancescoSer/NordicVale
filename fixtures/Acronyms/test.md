@@ -1,7 +1,31 @@
 # Acronyms
 
-According to Wikipedia, the World Health Organization (WHO) is a specialized agency of the United Nations that is concerned with international public health.
+The Secure Domain Firmware (SDFW) handles boot. SDFW is defined above.
 
-We can now use WHO because it has been defined, but we can't use DAFB because people may not know what it represents. We can use `DAFB` when it's presented as code, though.
+Configure the general-purpose input/output (GPIO) pins. Each GPIO has a mode.
 
-We can also use FAQ because it's an exception.
+The Universal Asynchronous Receiver/Transmitter (UART) is fast. Use the UART.
+
+The DAFB register is not defined. The HFXO is not defined either.
+
+Use USB, FAQ, URL, LED, RAM, CPU, and API without a definition. Write HTML and JSON.
+
+Send a GET or POST request. Set the PATH variable. Read the NOTE. Enter System OFF mode.
+
+The nRF Connect SDK is the SDK.
+
+Use `DAFB` when it is code.
+
+NCSDK-34745: The image fails to boot (DRGN-12345). The image uses SHA-256 hashes.
+
+The HFXO is flagged once per page.
+
+The PDM is used here. The pulse density modulation (PDM) interface is defined too late.
+
+Start the Software-enabled Access Point (SoftAP or SAP) and the Fast Lightweight Processor (FLPR, pronounced "Flipper").
+
+## Using the KMU
+
+The Key Management Unit (KMU) is defined after the heading, so the KMU is fine.
+
+IronSide DFU updates the firmware. The PSA Crypto API and PSA Attestation are available. Each PSA key is stored in a slot.
