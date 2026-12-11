@@ -46,6 +46,15 @@ exceptions:
   - TE
   # CRACEN, the name of the Nordic cryptographic accelerator. Project decision.
   - CRACEN
+  # Acronyms that embedded developers know, in headings such as "Client ID",
+  # "Device UUID", or "Preparing an OTA update". Project decision.
+  - AES
+  - ID
+  - IDs
+  - OS
+  - OTA
+  - UUID
+  - UUIDs
   # Mode and state names that are not acronyms (glossary.md:522, :526, "OFF mode", "ON mode").
   - OFF
   - ON
