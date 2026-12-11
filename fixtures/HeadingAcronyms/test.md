@@ -35,3 +35,9 @@ Body text with UART and GPIO is not a heading.
 ## CRACEN priority
 
 ## Entering DFU mode
+
+## Client ID and device UUID
+
+## Preparing an OTA update for the OS
+
+## Derivation of AES keys

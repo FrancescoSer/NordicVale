@@ -22,7 +22,7 @@ Open the dropdown and the drop down menu. Send an e-mail. Use the end point.
 
 Enter the filename and file names. Mount the filesystem. Fix the hard-coded value.
 
-Connect to the internet. The Internet is fine. Check the life-cycle. Use a pin out diagram.
+Connect to the internet. The Internet is fine. Check the life-cycle. The lifecycle state is fine. Lifecycle states are fine. Read the PSA Lifecycle state. Step 2 Lifecycle states is a numbered heading. Use a pin out diagram.
 
 Add a pullup and a pull up resistor. The pull-up is fine. Check the set-up and the start-up time.
 
@@ -39,3 +39,5 @@ Do not flag `filename`, `sync`, or `hex file` in code.
 | Power-fail comparator | Enabled |
 |---|---|
 | Power-Fail Comparator | Disabled |
+
+The PRoT Security Lifecycle, the Debug Lifecycle state, and the Root of Trust Lifecycle state are PSA terms.

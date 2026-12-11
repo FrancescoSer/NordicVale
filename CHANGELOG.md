@@ -38,6 +38,7 @@ These rules come from tier 1 of the gap analysis. Each has a Markdown and a reSt
 | `Idioms` | warning | `writing-tips/internationalization.md:16-31` |
 | `InformalAbbreviations` | warning | `acronyms.md:184-194` |
 | `LeadingZero` | error | `numbers.md:97` |
+| `Lifecycle` | warning | `glossary.md:474` |
 | `LinkText` | warning | `content-structure/links.md:167` |
 | `MonthYearComma` | error | `punctuation/commas.md:33` |
 | `NonEnglish` | warning | `grammar/index.md:9` |
@@ -92,6 +93,9 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `GlossaryPreferred`: does not flag `Power-fail comparator` with a capital letter at the start of a sentence or a table cell.
 - `HeadingAcronyms` and `Headings`: do not flag the product name IronSide TE or IronSide in headings. `Headings` also accepts Trusted Execution, as in IronSide Trusted Execution, and the product name IronSide Integration Kit. This is a project decision; the guide does not list IronSide TE yet.
 - `Acronyms`, `HeadingAcronyms`, and `Headings`: do not flag the product names IronSide DFU, PSA Crypto, and PSA Attestation, or the peripheral name CRACEN. Another use of DFU or PSA, such as `PSA key`, is still checked. This is a project decision.
+- `HeadingAcronyms`: do not flag AES, ID, OS, OTA, and UUID in headings, for example "Client ID" or "Preparing an OTA update". Embedded developers know these acronyms. This is a project decision.
+- `GlossaryPreferred`: do not flag "lifecycle", the term that the Arm and PSA specifications use, for example "lifecycle state". "life-cycle" is still flagged, and so is "Lifecycle" in the middle of a sentence, except in the PSA terms "PRoT Security Lifecycle", "Debug Lifecycle state", "Root of Trust Lifecycle state", and "RECOVERABLE_PSA_ROT_DEBUG Lifecycle state". This is a project decision.
+- `Lifecycle`: new rule. "lifecycle" and "life cycle" are both allowed, but not in the same document (glossary.md:474). Vale checks one file at a time, so the rule cannot check a whole documentation set.
 - `Hyphens`: does not flag a `re-` word that means something else without the hyphen, such as `re-sign` (resign) or `re-cover` (recover). The guide allows a hyphen to prevent ambiguity.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
 - `InformalAbbreviations`: does not flag `FW`, `HW`, or `SW` in a hyphenated acronym, such as `SW-DP` (Serial Wire Debug Port).
