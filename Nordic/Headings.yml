@@ -4,16 +4,20 @@ extends: capitalization
 # Vale ignores inline code in headings (`x` in Markdown, ``x`` in rst) and the
 # rst title adornment. With $sentence, a few capitalized words in a long
 # heading can stay under the alert threshold.
-# Deferred conflict C5: the ':' indicator allows, but does not require, a
-# capital letter after a colon.
+# Source: capitalization.md:61-62, "Use sentence-style capitalization for appendix,
+# index, and glossary headings beyond the identifier itself", "Appendix A: hardware
+# reference". The word after a colon is not a first word: it takes a capital only
+# if it is a proper noun (capitalization.md:48).
 message: "'%s' should use sentence-style capitalization."
 link: https://nordicplayground.github.io/techdocs-style-guide/content-structure/headings/#use-sentence-style-capitalization-for-headings
 level: suggestion
 scope: heading
 match: $sentence
-indicators:
-  - ':'
 exceptions:
+  # Appendix, Figure, Section, and Table with an identifier (capitalization.md:59,
+  # "Capitalize terms such as Figure, Table, Section, and Appendix when they are
+  # followed by a specific identifier").
+  - '\b(?:Appendix|Figure|Section|Table) [A-Z0-9][\w.-]*'
   # A section number at the start of a heading, such as "1 Introduction" or
   # "3.2.1 Adding data". The word after the number is the first word.
   # Vale 3.25.1 does not match a dotted number together with the next word, so

@@ -62,7 +62,17 @@ CRACEN priority during a call
 ******************
 
 Supported Authenticated Debug Access Control commands
-=====================================================
+==============================================
+
 
 J-Link Commander reference scripts
 ==================================
+=======
+Appendix A: hardware reference
+==============================
+
+Appendix B: J-Link reference scripts
+====================================
+
+Setup: Reference scripts
+========================
