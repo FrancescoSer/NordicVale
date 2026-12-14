@@ -60,6 +60,10 @@ Changes from the prototypes in the gap analysis:
 - `Slang`: does not flag `cool-down`.
 - `TrademarkSymbols`: does not flag a sentence about the symbol (`First use has ®`), and the alert covers the whole word.
 
+### Removed
+
+- `HeadingColons`. It asked for a capital after a colon in a heading, which the guide now asks for only for a proper noun or a complete sentence (techdocs-style-guide PR #33). `Headings` checks the word after the colon instead.
+
 ### Removed from Nordic (moved to NordicExtra)
 
 Nordic is backed by the Nordic guide only. These are now in the separate `NordicExtra` style, released as `NordicExtra.zip`:
@@ -70,6 +74,7 @@ Nordic is backed by the Nordic guide only. These are now in the separate `Nordic
 
 ### Changes to existing rules
 
+- `Headings`: a word after a colon is no longer treated as a first word. It takes a capital only if it is a proper noun (capitalization.md:48), so "Appendix A: hardware reference" passes and "Setup: Reference scripts" is flagged. Appendix, Figure, Section, and Table with an identifier, such as "Appendix A", are not flagged (capitalization.md:59).
 - `Accessibility`: flags `able-bodied` and `non-disabled` again. The guide does not cover them, but the [MSWSG accessibility terms](https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/accessibility-terms) still list them as terms to avoid. They are tagged `# source: MSWSG`.
 - `Adverbs`: adds `actually` (`writing-tips/scannable-writing.md:156`) and `basically`.
 - `Contractions`: the forms the guide prohibits moved to `ContractionsAvoid`: `ain't`, `here's`, `how's`, `it's`, `mightn't`, `mustn't`, `needn't`, `shan't`, `that's`, `there's`, `what's`, `when's`, `where's`, `who's`, `gonna`, `gotta`, and `wanna`. `Contractions` stays a suggestion, because the guide says to use contractions carefully, not to avoid them.
