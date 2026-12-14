@@ -36,6 +36,6 @@ The Key Management Unit (KMU) is defined after the heading, so the KMU is fine.
 
 IronSide DFU updates the firmware. The PSA Crypto API and PSA Attestation are available. Each PSA key is stored in a slot.
 
-The GPIO, UART, SPI, TWI, PWM, ADC, DMA, and RTC peripherals are standard. So are the ISR, MPU, SRAM, RTOS, NVIC, LDO, ECC, HMAC, CMAC, NVM, and RRAM.
+The GPIO, UART, SPI, TWI, PWM, ADC, DMA, and RTC peripherals are standard. So are the ISR, MPU, SRAM, RTOS, NVIC, LDO, and NVM.
 
 The DEMO-AP port is not defined. The debug access port (DBG-AP) is defined, so the DBG-AP is fine. The ML-DSA-65 and EUI-64 names are fine.

@@ -44,8 +44,7 @@ script: |
     // More acronyms that embedded developers know. Project decision, under
     // acronyms.md:22, "If an acronym is a standard term for embedded developers,
     // you do not need to spell it out."
-    "CMAC", "ECC", "HMAC", "ISR", "LDO", "MPU", "NVIC", "NVM", "RRAM", "RTOS",
-    "SRAM",
+    "ISR", "LDO", "MPU", "NVIC", "NVM", "RTOS", "SRAM",
     // General computing and industry-standard acronyms that dictionaries list.
     // Source: acronyms.md:38, "If an acronym is listed in The American Heritage Dictionary,
     // it can be used without further explanation."
