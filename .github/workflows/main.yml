@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -33,14 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: "3.12"
 
       - name: Ruby
         uses: ruby/setup-ruby@v1
@@ -77,10 +77,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Checkout the style guide
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           repository: NordicPlayground/techdocs-style-guide
           # The guide release the rules are synced with. Bump it when you sync
@@ -89,9 +89,9 @@ jobs:
           path: techdocs-style-guide
 
       - name: Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: "3.12"
 
       # Fails if a link anchor or a Source quote no longer matches the guide.
       - name: Check links and sources
