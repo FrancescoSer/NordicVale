@@ -22,8 +22,12 @@ tokens:
   #   "To prevent ambiguity" (re-sign and resign, re-cover and recover);
   # - the guide defines the term itself: sub-series (product-names.md) and
   #   non-blocking, non-readable, non-secure, non-volatile, non-writable
-  #   (glossary.md, which lists them as the correct spelling).
-  - '\b(?i:auto|bi|co|cyber|exa|giga|inter|kilo|mega|meta|micro|mid|mini|multi|neo|non|over|pan|post|pre|pro|re|sub|tera|under|un)-(?!(?<=(\w)-)\1)(?!(?<=\b(?i:re)-)(?:sign|cover|sort|press|form|count|serve|collect|lease|mark|sent|solve|treat)(?:s|ed|ing|er|ers)?\b)(?!the-|series\b|(?:blocking|readable|secure|volatile|writable)\b)[a-z]+\b(?!-)'
+  #   (glossary.md, which lists them as the correct spelling);
+  # - the term is spelled with a hyphen in the specification it comes from:
+  #   multi-part, as in "multi-part operation" (PSA Certified Crypto API). The
+  #   guide main branch, after release 1.0.2, puts technical terminology of
+  #   specifications before the dictionary (docs/README.md:10). Project decision.
+  - '\b(?i:auto|bi|co|cyber|exa|giga|inter|kilo|mega|meta|micro|mid|mini|multi|neo|non|over|pan|post|pre|pro|re|sub|tera|under|un)-(?!(?<=(\w)-)\1)(?!(?<=\b(?i:re)-)(?:sign|cover|sort|press|form|count|serve|collect|lease|mark|sent|solve|treat)(?:s|ed|ing|er|ers)?\b)(?!the-|series\b|(?<=\b(?i:multi)-)parts?\b|(?:blocking|readable|secure|volatile|writable)\b)[a-z]+\b(?!-)'
   # Number + unit symbol after a verb, not before a noun (is 10-kΩ, are 1.8-V).
   # Before a noun, the hyphen is correct (a 10-kΩ resistor).
   - '(?<=\b(?:is|are|was|were|be|becomes?)\s+)\d+(?:\.\d+)?-(?:[kMGmµun]?(?:Ω|V|A|W|Hz|F|H|s)|mm|cm|km|m|dBm?|dBi|kB|KB|MB|GB|kbps|Mbps)(?=[.,;:)]|\s+(?:and|or|but|when|if|at|in|on|for|to|with|from)\b|\s*$)'

@@ -102,6 +102,7 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Wordiness`: do not suggest "remove" for "extract", which is the technical term in "extract the public key" and in HKDF-Extract.
 - `Headings`: do not flag Authenticated Debug Access Control, the name of the Arm protocol (Arm DEN 0101). This is a project decision.
 - `Headings`: do not flag the SEGGER product name J-Link Commander.
+- `Hyphens`: does not flag `multi-part`, the spelling of the PSA Certified Crypto API, for example "multi-part operation". This is a project decision.
 - `Hyphens`: does not flag a `re-` word that means something else without the hyphen, such as `re-sign` (resign) or `re-cover` (recover). The guide allows a hyphen to prevent ambiguity.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
 - `InformalAbbreviations`: does not flag `FW`, `HW`, or `SW` in a hyphenated acronym, such as `SW-DP` (Serial Wire Debug Port).
