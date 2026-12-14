@@ -37,6 +37,7 @@ Feature: Wordiness
             test.md:31:1:Nordic.Wordiness:Consider using 'although' instead of 'Despite the fact that'.
             test.md:31:56:Nordic.Wordiness:Consider using 'about' instead of 'With regard to'.
             test.md:35:48:Nordic.Wordiness:Consider using 'remove' instead of 'take away'.
+            test.md:37:52:Nordic.Wordiness:Consider using 'also' instead of 'In addition'.
             test.rst:4:15:Nordic.Wordiness:Consider using 'to' instead of 'in order to'.
             test.rst:4:50:Nordic.Wordiness:Consider using 'to' instead of 'In order to'.
             test.rst:6:1:Nordic.Wordiness:Consider using 'because' instead of 'Due to the fact that'.
@@ -70,4 +71,5 @@ Feature: Wordiness
             test.rst:32:1:Nordic.Wordiness:Consider using 'although' instead of 'Despite the fact that'.
             test.rst:32:56:Nordic.Wordiness:Consider using 'about' instead of 'With regard to'.
             test.rst:36:48:Nordic.Wordiness:Consider using 'remove' instead of 'take away'.
+            test.rst:38:52:Nordic.Wordiness:Consider using 'also' instead of 'In addition'.
             """

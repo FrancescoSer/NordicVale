@@ -1,5 +1,10 @@
 extends: existence
-# Source: content-structure/cross-references.md:120, "Do not use spatial references like 'above'".
+# Source: content-structure/cross-references.md:120, "Do not use spatial references like "above," "below," "preceding," or "following" to refer to content elsewhere in your documentation."
+# "above" and "below" are checked only where they point to other content
+# ("the code above", "described below", "see above"), not where they describe
+# an address, a value, or a priority ("the RAM above 0x20008000"). "following"
+# is not checked: it is correct when the content comes right after the sentence
+# (cross-references.md, "When "following" is acceptable").
 # Source: acronyms.md:236, "Ensure vs. Insure vs. Assure".
 # Source: writing-tips/bias-free-communication.md:18, "Do not use he, him, his, she, her, or hers in generic references."
 # Each word is correct only in some contexts, so the rule only asks the writer to check it.
@@ -9,7 +14,14 @@ link: https://nordicplayground.github.io/techdocs-style-guide/glossary/#list-of-
 level: suggestion
 ignorecase: true
 tokens:
-  - above
+  # "described above", "listed below", "as above"
+  - '(?:as|listed|described|mentioned|shown|defined|noted|stated|explained|discussed|outlined|illustrated|given|specified|presented) (?:above|below)'
+  # "see above", "the above table"
+  - '(?:see|the) (?:above|below)'
+  # "the code above", "the table below"
+  - '(?:code|command|diagram|example|figure|image|list|paragraph|procedure|section|steps?|table|text) (?:above|below)'
+  # "the preceding section"
+  - 'preceding (?:code|command|diagram|example|figure|image|list|paragraph|procedure|section|steps?|table|text)'
   - assure
   - he
   - insure

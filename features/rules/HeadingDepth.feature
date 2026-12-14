@@ -5,4 +5,5 @@ Feature: HeadingDepth
         Then the output should contain exactly:
             """
             test.md:11:8:Nordic.HeadingDepth:Use a maximum of four heading levels. Restructure the content instead of adding a fifth level.
+            test.rst:16:1:Nordic.HeadingDepth:Use a maximum of four heading levels. Restructure the content instead of adding a fifth level.
             """

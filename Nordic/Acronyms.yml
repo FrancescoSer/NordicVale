@@ -3,14 +3,22 @@ extends: script
 # full on its first use on each page, with the acronym in parentheses."
 # Source: acronyms.md:14, "Full Name (ACRONYM) on first use, then ACRONYM for subsequent uses."
 #
-# The rule reads the body text of the page (scope: summary): paragraphs, lists, and
-# admonitions, but not headings, tables, or code. HeadingAcronyms checks headings.
+# The rule reads the body text of the page (scope: summary): paragraphs, lists,
+# admonitions, and, from Vale 3.31.0, table cells, but not headings or code.
+# HeadingAcronyms checks headings. A summary scope cannot leave tables out, so
+# an acronym that a table uses before the text defines it is flagged too.
 # Only the first use of each acronym on the page is checked. It must be the
 # spelled-out form, "Full Name (ACRONYM)". A definition later on the page does
 # not count. The full name can contain lowercase words, hyphens, slashes, and
 # symbols (acronyms.md:54), for example "general-purpose input/output (GPIO)".
 # "Software-enabled Access Point (SoftAP or SAP)" and "Fast Lightweight
 # Processor (FLPR, pronounced ...)" also count.
+#
+# A list entry that starts with the acronym, "* APP-RAM: The non-secure RAM",
+# also defines it.
+#
+# Not checked: an acronym followed by a number, such as ISO 8601, Arm DEN 0101,
+# PKCS#8, or STAGE 0, which names a standard, a document, or a field value.
 #
 # Not checked: the project key of a Jira issue key, written as "NCSDK-34745: Title"
 # or "(NCSDK-34745)".
@@ -19,6 +27,11 @@ extends: script
 # The rule checks the whole term, so "control access port (CTRL-AP)" is a
 # definition. A term with a number part, such as SHA-256, ML-DSA-65, or EUI-64,
 # is the name of an algorithm or a standard, like a part number, and is not checked.
+#
+# Do not write the variable names that Vale 3.31.0 gives a script, such as the
+# plural of "block", anywhere in the script, comments included. Vale 3.31.0
+# reads the script text for them, and then stops skipping code spans in the
+# other rules: CodeFormatting flags `file.hex` written as code.
 #
 # Script rules use Go regular expressions (no lookbehind). Vale places a match
 # in this scope by searching for its text, so the match includes the words on
@@ -58,7 +71,10 @@ script: |
     // (RESET, STOP, IDLE, OFF, from glossary.md:384, :522, :600, :614), product or
     // placeholder names (ACME, NET from .NET, PRO), and COM ports.
     "ACME", "COM", "DEBUG", "GET", "HEX", "HOST", "IDLE", "LESS", "NET", "NOTE",
-    "OFF", "PATH", "POST", "PRO", "RAW", "RESET", "STOP", "ZIP"
+    "OFF", "PATH", "POST", "PRO", "RAW", "RESET", "STOP", "ZIP",
+    // Names that are written in capitals and never spelled out: projects and
+    // architectures (GNU, GNOME, RISC-V) and libraries (QCBOR). Project decision.
+    "GNOME", "GNU", "QCBOR", "RISC-V"
   ]
   exceptions := {}
   for x in exception_list { exceptions[x] = true }
@@ -91,6 +107,10 @@ script: |
       }
     }
     if seen[w] || exceptions[w] { continue }
+    // An identifier with a number, such as ISO 8601, Arm DEN 0101, PKCS#8, or
+    // STAGE 0, names a standard, a document, or a field value. Like SHA-256, it
+    // is not checked. A later use without the number is.
+    if text.re_match(`^(?: [0-9]|#[0-9])`, scope[e:(e + 2 < n ? e + 2 : n)]) { continue }
     rest := scope[e:(e + 12 < n ? e + 12 : n)]
     // Product names: IronSide DFU, PSA Crypto, and PSA Attestation (project decision).
     // Another use of DFU or PSA is still checked.
@@ -109,6 +129,12 @@ script: |
       if (inside == "" || text.re_match(`^[\w-]+ or $`, inside)) && (after == ")" || after == ",") {
         defined = true
       }
+    }
+    // Defined as a list entry, "* APP-RAM: The non-secure RAM ...". The scope
+    // joins paragraphs and list items with two or more whitespace characters,
+    // so the entry starts after them.
+    if text.re_match(`^: `, scope[e:(e + 2 < n ? e + 2 : n)]) && (b == 0 || text.re_match(`\s\s$`, scope[(b > 2 ? b - 2 : 0):b])) {
+      defined = true
     }
     if defined { continue }
 

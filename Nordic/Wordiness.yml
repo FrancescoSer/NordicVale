@@ -132,7 +132,7 @@ swap:
   (?:inform|let me know): tell
   (?:utilize|make use of): use
   # Also writing-tips/jargon.md:84, :85, :86, :92, :98 ("in addition: also", "in order to: to", "prior to: before", "utilize: use").
-  in addition: also
+  in addition(?! to): also
   establish connectivity: connect
   # The rest of the MSWSG-era list.
   'sufficient number(?: of)?': enough

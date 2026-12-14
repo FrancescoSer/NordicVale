@@ -33,3 +33,5 @@ Despite the fact that the link failed, the board runs. With regard to power, see
 The pin is actually basically fine.
 
 Extract the public key with HKDF-Extract, then take away the cable.
+
+Pairs follow these rules in addition to the table. In addition, the lock is held.

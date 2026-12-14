@@ -29,13 +29,13 @@ python -m venv NewVenvName
   ```
 
 ## Step 4: Install Vale and Docutils
-Install `vale` and `docutils` inside the Virtual Environment:
+The style needs Vale 3.31.0 or later, which CI tests. Download the standalone binary from the [Vale releases](https://github.com/errata-ai/vale/releases) page and put it on your `PATH`, or install the npm package `@vale-cli/vale`. The `vale` package on PyPI is not available for Vale 3.31.0 yet.
+
+Install `docutils` inside the Virtual Environment:
 
 ```bash
-pip install "vale>=3.25.1" docutils
+pip install docutils
 ```
-
-The `vale` package on PyPI downloads the standalone Vale binary of the same version. The style needs Vale 3.25.1 or later, which CI tests. You can also download the standalone binary from the [Vale releases](https://github.com/errata-ai/vale/releases) page and put it on your `PATH`.
 
 Do not use the snap build of Vale (`snap install vale`). It cannot run the `rst2html` from your virtual environment, so it cannot lint `.rst` files, and it can lag behind the current release.
 
@@ -146,10 +146,9 @@ BasedOnStyles = Nordic
 
 The `.vale.ini` in this repository also has format-specific settings. Copy its `[*.md]`, `[*.rst]`, and `[sphinx]` sections into your configuration:
 
-- `[*.md]` turns `HeadingDepthRst` off, because a Markdown `#####` heading is the fourth level below the title.
 - `[*.md]` `TokenIgnores` skips `</br>`. It is not a valid HTML tag, so Vale drops it and joins the text on either side, and `Spacing` flags `bits.</br>It` as `bits.It`.
 - `TokenIgnores` skips reStructuredText roles (such as `:ref:` and `:c:func:`), inline literals, `|substitutions|`, and the embedded targets of hyperlinks. It does not skip the `:term:` role, whose text the reader sees and which can define an acronym.
-- `TokenIgnores` also skips `code-block` directives whose language contains `+` or `#`, such as `C++`. Vale 3.25.1 does not recognize these directives as code, so without this setting it lints their body as prose.
+- `TokenIgnores` also skips `code-block` directives whose language contains `+` or `#`, such as `C++`. Vale 3.31.0 does not recognize these directives as code, so without this setting it lints their body as prose.
 - `[sphinx]` `CodeDirectives` lists the nRF Connect SDK directives whose body is code or generated content, such as `msc` (message sequence charts), `ncs-include`, and `nrfutil-command`. Vale lints the body of any other directive that docutils does not know as prose. Add the directives your project uses.
 
 To check that your configuration loads without warnings, run `vale ls-config`.
@@ -159,7 +158,7 @@ To check that your configuration loads without warnings, run `vale ls-config`.
 - Vale renders `.rst` files with docutils (`rst2html`), so docutils must be installed in the environment that runs Vale. Without it, Vale cannot lint `.rst` files.
 - docutils already removes literal blocks (`::`), `code`, `code-block`, and `parsed-literal` directives, comments, and inline literals before linting. It also drops the content of Sphinx-only directives, such as `toctree`, that it does not know.
 - Markdown code spans and fenced code blocks are ignored by default.
-- Heading levels differ between the two formats. The guide allows four levels below the page title. In Markdown, `#` is the title, so `HeadingDepth` flags `######`. docutils renders the title of an `.rst` page as a separate top-level heading and numbers the sections below it from the top level again, so the fifth level below the title is already an `h5`. `HeadingDepthRst` flags that `h5`. Vale scopes cannot differ by format, so turn `HeadingDepthRst` off in the `[*.md]` section, as the `.vale.ini` in this repository does. Without that setting, Markdown keeps the limit of four levels including the title.
+- The guide allows four levels below the page title. In both formats, the title is an `h1`, so `HeadingDepth` flags an `h6`: `######` in Markdown, the sixth heading style in reStructuredText.
 
 ## Rules
 
@@ -186,7 +185,7 @@ Some rules come in pairs:
 - `Foreign` replaces `vs.` with `versus` in running text. `HeadingVersus` asks for `vs.` in headings, as the guide requires.
 - `URLFormat` covers how to write a web address. `LinkText` flags vague link text such as `click here`.
 
-`Acronyms` checks the first use of each acronym on a page. It must be the spelled-out form, `Full Name (ACRONYM)`; a definition later on the page does not count. Later uses are not flagged. It reads paragraphs, lists, and admonitions, but not headings (see `HeadingAcronyms`), tables, or code. It is a `script` rule, because a `conditional` rule flags every use and accepts a definition anywhere on the page. It has exceptions for the acronyms that `acronyms.md` lists as universally recognized (USB, FAQ, URL, LED, RAM, CPU, API) and for dictionary acronyms (acronyms.md:38). It does not exempt GPIO, UART, SPI, and similar terms, because `acronyms.md` says to spell them out on first use on each page.
+`Acronyms` checks the first use of each acronym on a page. It must be the spelled-out form, `Full Name (ACRONYM)`; a definition later on the page does not count. Later uses are not flagged. It reads paragraphs, lists, admonitions, and, from Vale 3.31.0, table cells, but not headings (see `HeadingAcronyms`) or code. It also accepts a list entry that starts with the acronym, such as `* APP-RAM: The non-secure RAM`, as a definition, and skips an acronym followed by a number, such as ISO 8601 or PKCS#8. It is a `script` rule, because a `conditional` rule flags every use and accepts a definition anywhere on the page. It has exceptions for the acronyms that `acronyms.md` lists as universally recognized (USB, FAQ, URL, LED, RAM, CPU, API) and for dictionary acronyms (acronyms.md:38). It does not exempt GPIO, UART, SPI, and similar terms, because `acronyms.md` says to spell them out on first use on each page.
 
 These rules are disabled (`.yml_ignored`) until the style guide resolves a conflict between its pages:
 
@@ -196,7 +195,7 @@ These rules are disabled (`.yml_ignored`) until the style guide resolves a confl
 
 | Check | Implementations |
 |:---|:---|
-| `existence` | `Accessibility.yml`, `AdmonitionType.yml`, `Adverbs.yml`, `AltText.yml`, `Apostrophes.yml`, `CodeFormatting.yml`, `ColonMisuse.yml`, `CompoundNumbers.yml`, `Condescending.yml`, `ContractionsAvoid.yml`, `Dashes.yml`, `DateFormat.yml`, `DateNumbers.yml`, `DateOrder.yml`, `Ellipses.yml`, `Exclamation.yml`, `FirstPerson.yml`, `FromRange.yml`, `Gender.yml`, `GeneralURL.yml`, `HeadingAcronyms.yml`, `HeadingCodeOnly.yml`, `HeadingDepth.yml`, `HeadingDepthRst.yml`, `HeadingPeriod.yml`, `HeadingPunctuation.yml`, `Hyphens.yml`, `LeadingZero.yml`, `LinkText.yml`, `MonthYearComma.yml`, `Negative.yml`, `NonEnglish.yml`, `NumberWithUnit.yml`, `Ordinal.yml`, `OxfordComma.yml`, `Passive.yml`, `Percentages.yml`, `Plurals.yml`, `PrintReferences.yml`, `PriorReading.yml`, `Quotes.yml`, `RangeTime.yml`, `Semicolon.yml`, `Slang.yml`, `Spacing.yml`, `Suspended.yml`, `TableNotes.yml`, `TrademarkSymbols.yml`, `Vocab.yml`, `We.yml` |
+| `existence` | `Accessibility.yml`, `AdmonitionType.yml`, `Adverbs.yml`, `AltText.yml`, `Apostrophes.yml`, `CodeFormatting.yml`, `ColonMisuse.yml`, `CompoundNumbers.yml`, `Condescending.yml`, `ContractionsAvoid.yml`, `Dashes.yml`, `DateFormat.yml`, `DateNumbers.yml`, `DateOrder.yml`, `Ellipses.yml`, `Exclamation.yml`, `FirstPerson.yml`, `FromRange.yml`, `Gender.yml`, `GeneralURL.yml`, `HeadingAcronyms.yml`, `HeadingCodeOnly.yml`, `HeadingDepth.yml`, `HeadingPeriod.yml`, `HeadingPunctuation.yml`, `Hyphens.yml`, `LeadingZero.yml`, `LinkText.yml`, `MonthYearComma.yml`, `Negative.yml`, `NonEnglish.yml`, `NumberWithUnit.yml`, `Ordinal.yml`, `OxfordComma.yml`, `Passive.yml`, `Percentages.yml`, `Plurals.yml`, `PrintReferences.yml`, `PriorReading.yml`, `Quotes.yml`, `RangeTime.yml`, `Semicolon.yml`, `Slang.yml`, `Spacing.yml`, `Suspended.yml`, `TableNotes.yml`, `TrademarkSymbols.yml`, `Vocab.yml`, `We.yml` |
 | `substitution` | `AmericanSpelling.yml`, `CulturallySensitive.yml`, `Foreign.yml`, `GenderBias.yml`, `Glossary.yml`, `GlossaryPreferred.yml`, `HeadingVersus.yml`, `HexPrefix.yml`, `Idioms.yml`, `InformalAbbreviations.yml`, `Shall.yml`, `Terms.yml`, `URLFormat.yml`, `Wordiness.yml` |
 | `capitalization` | `Headings.yml` |
 | `consistency` | `Lifecycle.yml` |

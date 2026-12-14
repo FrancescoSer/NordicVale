@@ -9,6 +9,12 @@ level: suggestion
 # Participles that usually act as adjectives in technical text ("is based on", "is supported on").
 exceptions:
   - (?:am|are|were|being|is|been|was|be)\s*(?:based|located|required|supported)
+  # Adjectives with the prefix un-, which have no passive verb: "is unsupported",
+  # "stays unchanged".
+  - (?:am|are|were|being|is|been|was|be)\s*(?:unaffected|unchanged|unrelated|unsupported)
+  # A capitalized participle is the name of a state, not a verb: "is Locked",
+  # "is Decommissioned".
+  - (?:am|are|were|being|is|been|was|be)\s*(?-i:[A-Z][a-z]+ed)\b
 raw:
   - \b(am|are|were|being|is|been|was|be)\b\s*
 tokens:

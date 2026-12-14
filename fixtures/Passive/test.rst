@@ -18,3 +18,7 @@ The bootloader validates the firmware image.
 This refactor improves the speed of execution.
 
 Set the ``is enabled`` value.
+
+The entry is Locked. The device is Decommissioned. The format is unsupported, and the rest stays unchanged.
+
+The key is locked by the firmware.

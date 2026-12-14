@@ -39,3 +39,24 @@ IronSide DFU updates the firmware. The PSA Crypto API and PSA Attestation are av
 The GPIO, UART, SPI, TWI, PWM, ADC, DMA, and RTC peripherals are standard. So are the ISR, MPU, SRAM, RTOS, NVIC, LDO, and NVM.
 
 The DEMO-AP port is not defined. The debug access port (DBG-AP) is defined, so the DBG-AP is fine. The ML-DSA-65 and EUI-64 names are fine.
+
+The timestamp is in ISO 8601 format, the spec is Arm DEN 0101, and the key is a PKCS#8 file with the code STAGE 1.
+
+The GNU toolchain for RISC-V runs on GNOME, and QCBOR parses the token.
+
+The RAM has two areas:
+
+* APP-RAM: The non-secure RAM of the images.
+* VPRCTX-RAM: The context of the coprocessor.
+
+The APP-RAM and VPRCTX-RAM areas are fine, but the STAGE field and the ISO date are not.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Unit
+     - Use
+   * - TAMPC
+     - Tamper detection
+
+The tamper controller (TAMPC) is defined after the table.

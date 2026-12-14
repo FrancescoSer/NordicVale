@@ -51,14 +51,16 @@ jobs:
 
       - name: Install Deps
         run: |
-          wget https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz
-          mkdir bin && tar -xvzf vale_${VALE_VERSION}_Linux_64-bit.tar.gz -C bin
+          # The Vale version that CI tests, and that meta.json and the README require.
+          VALE_VERSION=3.31.0
+          base=https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}
+          wget -q ${base}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz ${base}/vale_${VALE_VERSION}_checksums.txt
+          grep " vale_${VALE_VERSION}_Linux_64-bit.tar.gz$" vale_${VALE_VERSION}_checksums.txt | sha256sum -c -
+          mkdir bin && tar -xzf vale_${VALE_VERSION}_Linux_64-bit.tar.gz -C bin vale
           echo "$PWD/bin" >> $GITHUB_PATH
 
           # docutils provides rst2html, which Vale needs to lint .rst files.
           pip install yamllint pyyaml docutils
-        env:
-          VALE_VERSION: 3.25.1
 
       - name: Features
         run: bundle exec cucumber --format progress
@@ -98,7 +100,13 @@ jobs:
         run: python3 scripts/check-sources.py --guide techdocs-style-guide
 
       - name: Install Vale
-        run: pip install "vale>=3.25.1"
+        run: |
+          VALE_VERSION=3.31.0
+          base=https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}
+          wget -q ${base}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz ${base}/vale_${VALE_VERSION}_checksums.txt
+          grep " vale_${VALE_VERSION}_Linux_64-bit.tar.gz$" vale_${VALE_VERSION}_checksums.txt | sha256sum -c -
+          mkdir bin && tar -xzf vale_${VALE_VERSION}_Linux_64-bit.tar.gz -C bin vale
+          echo "$PWD/bin" >> $GITHUB_PATH
 
       # Fails if config/vocabularies/Nordic/accept.txt no longer matches the
       # glossary and product names of the guide release.

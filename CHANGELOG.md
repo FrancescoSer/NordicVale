@@ -4,7 +4,7 @@ All rules link to the page of the [Nordic TechDocs Style Guide](https://nordicpl
 
 ## 2.0.0 (unreleased)
 
-Version 2.0.0 is the first release based on the Nordic TechDocs Style Guide. It is not compatible with the 1.x releases, which implemented the Microsoft Writing Style Guide (MSWSG). It requires Vale 3.25.1 or later.
+Version 2.0.0 is the first release based on the Nordic TechDocs Style Guide. It is not compatible with the 1.x releases, which implemented the Microsoft Writing Style Guide (MSWSG). It requires Vale 3.31.0 or later.
 
 This release has two parts:
 
@@ -60,6 +60,7 @@ Changes from the prototypes in the gap analysis:
 
 ### Removed
 
+- `HeadingDepthRst`. From Vale 3.31.0, `HeadingDepth` checks reStructuredText too. The `Nordic.HeadingDepthRst = NO` setting has no effect any more: remove it from your `.vale.ini`.
 - `CommaThen`. The guide allows a comma before *then* in a sequence of actions (techdocs-style-guide PR #32), and a rule based on words cannot tell a sequence of actions from two joined independent clauses.
 - `HeadingColons`. It asked for a capital after a colon in a heading, which the guide now asks for only for a proper noun or a complete sentence (techdocs-style-guide PR #33). `Headings` checks the word after the colon instead.
 
@@ -73,7 +74,7 @@ Nordic is backed by the Nordic guide only. These are now in the separate `Nordic
 
 ### Changes to existing rules
 
-- `HeadingDepth`: the four levels are below the page title (techdocs-style-guide PR #34). In Markdown, the rule now fires from `######`. The new rule `HeadingDepthRst` flags the fifth level below the title in rst, an `h5`. Turn `HeadingDepthRst` off in the `[*.md]` section of `.vale.ini`.
+- `HeadingDepth`: the four levels are below the page title (techdocs-style-guide PR #34). The rule now fires from an `h6` in both formats: `######` in Markdown, and the sixth heading style in reStructuredText. From Vale 3.31.0, the title of a reStructuredText page is an `h1`, as in Markdown.
 - `Headings`: a word after a colon is no longer treated as a first word. It takes a capital only if it is a proper noun (capitalization.md:48), so "Appendix A: hardware reference" passes and "Setup: Reference scripts" is flagged. Appendix, Figure, Section, and Table with an identifier, such as "Appendix A", are not flagged (capitalization.md:59).
 - `Accessibility`: flags `able-bodied` and `non-disabled` again. The guide does not cover them, but the [MSWSG accessibility terms](https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/accessibility-terms) still list them as terms to avoid. They are tagged `# source: MSWSG`.
 - `Adverbs`: adds `actually` (`writing-tips/scannable-writing.md:156`) and `basically`.
@@ -101,12 +102,16 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Acronyms`: do not flag the acronyms that are standard in embedded development: GPIO, UART, SPI, TWI, PWM, ADC, DMA, and RTC (`acronyms.md:25`, guide main branch). Also do not flag ISR, MPU, SRAM, RTOS, NVIC, LDO, and NVM. This is a project decision.
 - `GlossaryPreferred`: do not flag "lifecycle", the term that the Arm and PSA specifications use, for example "lifecycle state". "life-cycle" is still flagged, and so is "Lifecycle" in the middle of a sentence, except in the PSA terms "PRoT Security Lifecycle", "Debug Lifecycle state", "Root of Trust Lifecycle state", and "RECOVERABLE_PSA_ROT_DEBUG Lifecycle state". This is a project decision.
 - `Lifecycle`: new rule. "lifecycle" and "life cycle" are both allowed, but not in the same document (glossary.md:474). Vale checks one file at a time, so the rule cannot check a whole documentation set.
-- `Headings`: do not treat a section number at the start of a heading, such as `1 Introduction` or `3.2.1 Adding data`, as the first word.
+- `Headings`: do not treat a section number at the start of a heading, such as `1 Introduction`, `4. Programming flow`, or `3.2.1 Adding data`, as the first word. One pattern covers single and dotted numbers.
 - `Acronyms`: check an acronym joined to other capitals by hyphens as one term, for example CTRL-AP, so that "control access port (CTRL-AP)" counts as a definition. Do not check terms with a number part, such as SHA-256, ML-DSA-65, or EUI-64, which are algorithm and standard names.
 - `Wordiness`: do not suggest "remove" for "extract", which is the technical term in "extract the public key" and in HKDF-Extract.
 - `Headings`: do not flag Authenticated Debug Access Control, the name of the Arm protocol (Arm DEN 0101). This is a project decision.
 - `Headings`: do not flag the SEGGER product name J-Link Commander.
 - `Glossary`: flags hyphenated *bare-metal* only as the name of the nRF Connect SDK Bare Metal option, such as "bare-metal option". As an adjective, *bare-metal* is the technical term for code that runs without an operating system, as in "a bare-metal toolchain". *baremetal* is still flagged. This is a project decision.
+- `Vocab`: flags *above* and *below* only where they point to other content, such as `the code above`, `described below`, or `see above` (cross-references.md:120). `the RAM above 0x20008000` and `a priority above every thread` are not flagged. Also flags *preceding* before a word such as section, table, or example.
+- `Passive`: allows a capitalized participle, which names a state (`is Locked`, `is Decommissioned`), and the adjectives `unaffected`, `unchanged`, `unrelated`, and `unsupported`.
+- `Acronyms`: does not check an acronym followed by a number, such as ISO 8601, Arm DEN 0101, PKCS#8, or STAGE 0. A later use without the number is checked. Does not flag GNU, GNOME, RISC-V, and QCBOR, which are never spelled out (project decision). A list entry that starts with the acronym, such as `* APP-RAM: The non-secure RAM`, defines it. From Vale 3.31.0, the rule also reads table cells, which Vale adds to the summary scope, so an acronym that a table uses before the text defines it is flagged.
+- `Wordiness`: does not suggest `also` for `in addition to`, which is a preposition.
 - `Hyphens`: does not flag `multi-part`, the spelling of the PSA Certified Crypto API, for example "multi-part operation". This is a project decision.
 - `Hyphens`: does not flag a `re-` word that means something else without the hyphen, such as `re-sign` (resign) or `re-cover` (recover). The guide allows a hyphen to prevent ambiguity.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
@@ -125,19 +130,20 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 ### Configuration
 
 - `.vale.ini` `[*.md]` `TokenIgnores`: skips `</br>`, which is not a valid HTML tag. Vale dropped it and joined the text on either side, so `Spacing` flagged table cells such as `16 bits.</br>It`. The style guide has 5 of them.
-- `.vale.ini` `[*.rst]` `TokenIgnores`: skips a `code-block`, `code`, or `sourcecode` directive whose language contains `+` or `#`, such as `C++`. Vale 3.25.1 only recognizes code directives whose language matches `[\w-]+`, so it linted the body of these blocks as prose. The nRF Connect SDK documentation has 58 of them.
+- `.vale.ini` `[*.rst]` `TokenIgnores`: skips a `code-block`, `code`, or `sourcecode` directive whose language contains `+` or `#`, such as `C++`. Vale only recognizes code directives whose language matches `[\w-]+`, so it linted the body of these blocks as prose. The nRF Connect SDK documentation has 58 of them.
 - `.vale.ini` `[sphinx]`: `CodeDirectives` lists `msc`, `uml`, `plantuml`, `ncs-include`, `table-from-rows`, `options-from-kconfig`, `manifest-revisions-table`, `nrfutil-command`, `page-filter`, `version-filter`, and `doxygengroup`. Vale lints the body of a directive that docutils does not know as prose, unless it is listed here.
 - `.vale.ini` `[*.rst]` `TokenIgnores`: lints the text of the `:term:` role. The reader sees it, and it can define an acronym, as in ``:term:`Human Interface Device (HID)` ``. The other roles are still skipped.
-- `meta.json`: requires Vale 3.25.1 or later.
+- `meta.json`: requires Vale 3.31.0 or later.
 
 ### Tools, tests, and continuous integration
 
 - `scripts/check-sources.py`: checks that every `link:` anchor and every `# Source:` quote still matches the guide, and regenerates `coverage/nordic-guide.yml` with `--write-coverage`.
 - CI runs `check-sources.py` against the guide release set in `.github/workflows/main.yml`.
+- CI tests Vale 3.31.0. Both jobs download the binary from the Vale release and check it against the release checksums. The `vale` package on PyPI has no 3.31.0 release.
 - `scripts/gen-vocab.py`: writes the spelling vocabulary `config/vocabularies/Nordic/accept.txt` (18 words) from `glossary.md` and `product-names.md`. CI checks that it is up to date. The spelling rule stays disabled: it gives 3,126 suggestions on the nRF Connect SDK documentation, even with the vocabulary.
-- 68 Nordic rules, each with a cucumber feature, a Markdown fixture, and a reStructuredText fixture.
+- 67 Nordic rules, each with a cucumber feature, a Markdown fixture, and a reStructuredText fixture.
 - The `Glossary` reStructuredText fixture has a case with the 39 roles that the nRF Connect SDK documentation uses most, such as `:kconfig:option:`, `:zephyr:board:`, and `:guilabel:`. It checks that `TokenIgnores` skips each of them, and that it does not skip `:term:`.
-- README: install Vale 3.25.1 or later with `pip install "vale>=3.25.1"` or the standalone binary, not the snap build; describe the reStructuredText settings, the rule pairs, the levels, and the source check.
+- README: install Vale 3.31.0 or later from the standalone binary or the npm package `@vale-cli/vale`, not the snap build or PyPI; describe the reStructuredText settings, the rule pairs, the levels, and the source check.
 
 ### Update to match the guide (commit `0ef70e3`)
 
