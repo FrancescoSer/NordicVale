@@ -23,7 +23,6 @@ These rules come from tier 1 of the gap analysis. Each has a Markdown and a reSt
 | `Apostrophes` | error | `punctuation/apostrophes.md:24-31` |
 | `CodeFormatting` | warning | `punctuation/quotation-marks.md:27-28` |
 | `ColonMisuse` | warning | `punctuation/colons.md:24-28` |
-| `CommaThen` | warning | `punctuation/commas.md:31` |
 | `CompoundNumbers` | error | `numbers.md:73` |
 | `Condescending` | warning | `writing-tips/bias-free-communication.md:77-185` |
 | `ContractionsAvoid` | warning | `writing-tips/index.md:99-107`, `grammar/index.md:75-81` |
@@ -52,7 +51,6 @@ These rules come from tier 1 of the gap analysis. Each has a Markdown and a reSt
 
 Changes from the prototypes in the gap analysis:
 
-- `CommaThen`: does not flag a conditional clause (`If ..., then ...`, also after a `</br>` in a table cell). The message no longer suggests `, and then`, which `punctuation/commas.md:32` also lists as incorrect.
 - `CodeFormatting`: a `.. code-block:: C++` body is no longer linted (see Configuration).
 - `HeadingDepth`: checks `h5` and `h6`, so it works in reStructuredText, where headings render one level up. In reStructuredText it flags from the sixth level.
 - `Idioms` and `AdmonitionType`: the messages are reworded so the quotation marks render correctly.
@@ -62,6 +60,7 @@ Changes from the prototypes in the gap analysis:
 
 ### Removed
 
+- `CommaThen`. The guide allows a comma before *then* in a sequence of actions (techdocs-style-guide PR #32), and a rule based on words cannot tell a sequence of actions from two joined independent clauses.
 - `HeadingColons`. It asked for a capital after a colon in a heading, which the guide now asks for only for a proper noun or a complete sentence (techdocs-style-guide PR #33). `Headings` checks the word after the colon instead.
 
 ### Removed from Nordic (moved to NordicExtra)
@@ -91,7 +90,6 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Acronyms`: rewritten as a `script` rule that follows the first-use rule (`acronyms.md:12-14`). It flags only the first use of each acronym on a page, and only when that use is not the spelled-out form `Full Name (ACRONYM)`. The `conditional` rule flagged every use, and accepted a definition anywhere on the page, even after the first use. On the nRF Connect SDK documentation, the alerts go from 13,845 to 3,406. The rule no longer reads headings (`HeadingAcronyms` checks them) or tables. The definition can also be `Full Name (Other or ACRONYM)` or `Full Name (ACRONYM, ...)`.
 - `Acronyms`: does not take the project key of a Jira issue key for an acronym when the key is followed by a colon (`NCSDK-34745: Title`) or is in parentheses (`(NCSDK-34745)`). An identifier such as `SHA-256` is still checked. An acronym that a `:term:` role defines, such as ``:term:`Human Interface Device (HID)` ``, now counts as defined.
 - `CodeFormatting`: does not check image alt text, which cannot contain code formatting.
-- `CommaThen`: does not flag a verb that ends in `-ing` or a third-person `-s` after `, then`, which continues the same clause (`waiting for X, then reading Y`, `turns off X, then sets Y`).
 - `DateOrder`: does not flag a list of values such as `32/48/64`. The day and the month must be 1 to 31.
 - `Ellipses`: does not flag an ellipsis inside parentheses or brackets, such as `FOO(...)` or `[a, b, ...]`. The guide allows an ellipsis for omitted code.
 - `Glossary`: does not flag `NRF` or `nrf` in a Jira issue key (`NRF91-989`), a macro (`NRF70_ANT_GAIN_2G`), or the value of a command-line option (`--family nrf53`).
