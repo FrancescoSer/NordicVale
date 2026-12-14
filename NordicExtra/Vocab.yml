@@ -1,0 +1,32 @@
+extends: existence
+# NordicExtra: not part of the Nordic TechDocs Style Guide. Do not enable it for Nordic documentation.
+# Every word comes from the MSWSG A-Z word list. Each word has an entry that restricts its use
+# to some contexts, so the rule only asks the writer to check it. The words that the Nordic
+# guide also covers (above, assure, insure, he, she) are in Nordic.Vocab.
+message: "Verify your use of '%s'. This word is correct only in some contexts."
+link: https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/
+level: suggestion
+ignorecase: true
+tokens:
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/accessible
+  - accessible
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/actionable
+  - actionable
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/against
+  - against
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/alarm
+  - alarm
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/alert
+  - alert
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/alias
+  - alias
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/and-or
+  - and/or
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/as-well-as
+  - as well as
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/author
+  - author
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/avg
+  - avg
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/b/beta
+  - beta

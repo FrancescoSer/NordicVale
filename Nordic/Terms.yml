@@ -1,46 +1,39 @@
 extends: substitution
+# Source: glossary.md:449, "J-Link" and glossary.md:616, "to time out (v.) timeout (n., mod.)".
+# Every entry cites a Nordic guide page. MSWSG-only terms are in NordicExtra.Terms.
+# Nordic-specific terms are in Nordic.Glossary (prohibited) and Nordic.GlossaryPreferred.
 message: "Prefer '%s' over '%s'."
-# term preference should be based on microsoft style guide, such as
-link: https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/adapter
+link: https://nordicplayground.github.io/techdocs-style-guide/glossary/#list-of-terms
 level: warning
 ignorecase: true
 action:
   name: replace
 swap:
-  "(?:agent|virtual assistant|intelligent personal assistant)": personal digital assistant
-  "(?:assembler|machine language)": assembly language
-  "(?:drive C:|drive C>|C: drive)": drive C
-  "(?:internet bot|web robot)s?": bot(s)
-  "(?:microsoft cloud|the cloud)": cloud
-  "(?:mobile|smart) ?phone": phone
-  "24/7": every day
-  "audio(?:-| )book": audiobook
-  "back(?:-| )light": backlight
-  "chat ?bots?": chatbot(s)
-  #kB not kb, not in a link
-  "(?<![\\w/\\.-])kb(?![\\w\\.-])": kB
-  #J-Link not jlink, not in a command syntax
-  "\b[Jj]link\b": J-Link
-  adaptor: adapter
-  administrate: administer
-  afterwards: afterward
-  alphabetic: alphabetical
-  alphanumerical: alphanumeric
+  # Source: units-of-measurement.md:113, "SI prefixes represent powers of 10." The symbols are
+  # k, M, G, T, P, E and Z, and the guide lists kBps and MBps (units-of-measurement.md:240-242).
+  # Units: deferred conflict C4 (KB vs kB). The guide also lists KB, MB and GB as binary
+  # prefixes. The direction (kb and KB to kB, mb to MB, ...) is unchanged. Bug fix: the
+  # rule is ignorecase, so these entries also rewrote bit units (Kb kilobit, Mb megabit,
+  # Gb gigabit, Tb terabit, Pb, Eb, Zb) and GBps (gigabytes per second) to the byte unit.
+  # (?-i:) makes the unit entries case-sensitive and leaves the bit forms alone.
+  # KB (1024 bytes) and kb (1000 bits) are no longer rewritten to kB. Project
+  # decision, aligned with the guide update in techdocs-style-guide PR #29: kB, KB,
+  # and KiB are all allowed when they match the value. New rules for byte units
+  # follow when the guide releases the update.
+  '(?-i:mb|mB)': MB
+  '(?-i:gb|gB)': GB
+  '(?-i:tb|tB)': TB
+  '(?-i:pb|pB)': PB
+  '(?-i:eb|eB)': EB
+  '(?-i:zb|zB)': ZB
+  '(?-i:gbps|GBPS)': Gbps
+  # Source: glossary.md:449, "J-Link". Command syntax is in code, which Vale skips.
+  # Not the value of a command-line option (nrfutil device read --traits jlink).
+  '(?<!--[\w-]+[ =])jlink': J-Link
+  # Source: urls-web-addresses.md uses "a URL" throughout (lines 9, 14).
+  # List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/u/url
   an URL: a URL
-  anti-aliasing: antialiasing
-  anti-malware: antimalware
-  anti-spyware: antispyware
-  anti-virus: antivirus
-  appendixes: appendices
-  artificial intelligence: AI
-  caap: CaaP
-  conversation-as-a-platform: conversation as a platform
-  eb: EB
-  gb: GB
-  gbps: Gbps
-  keypress: keystroke
-  mb: MB
-  pb: PB
-  tb: TB
+  # Source: glossary.md:616, "to time out (v.) timeout (n., mod.)".
+  # List origin: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/t/time-out
   time-out: timeout
-  zb: ZB
+  time-outs: timeouts

@@ -1,0 +1,19 @@
+extends: existence
+# NordicExtra: not part of the Nordic TechDocs Style Guide. Do not enable it for Nordic documentation.
+# Every entry comes from the MSWSG A-Z word list, where each is "Don't use".
+# "and so on" was removed: the Nordic guide recommends it (writing-tips/jargon.md, "etc. | and so on").
+message: "Do not use '%s'."
+link: https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/
+ignorecase: true
+level: error
+tokens:
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/abort-abortion
+  - abortion
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/application-developer-app-developer
+  - app(?:lication)?s? developer
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/app-application
+  - app(?:lication)?s? program
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/a/application-file-app-file
+  - app(?:lication)?\sfile(?!-)
+  # source: MSWSG https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/c/contiguous-selection
+  - contiguous selection
