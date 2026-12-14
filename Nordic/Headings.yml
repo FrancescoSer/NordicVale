@@ -16,7 +16,10 @@ indicators:
 exceptions:
   # A section number at the start of a heading, such as "1 Introduction" or
   # "3.2.1 Adding data". The word after the number is the first word.
-  - '^\d+(?:\.\d+)*\.? [A-Z][\w-]*'
+  # Vale 3.25.1 does not match a dotted number together with the next word, so
+  # the dotted number and a single number are separate patterns.
+  - '\d+(?:\.\d+)+'
+  - '^\d+\.? [A-Z][\w-]*'
   # Nordic company, product, and app names (product-names.md, trademarks.md).
   - Nordic Semiconductor
   - Nordic
