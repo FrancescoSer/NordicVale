@@ -63,3 +63,6 @@ CRACEN priority during a call
 
 Supported Authenticated Debug Access Control commands
 =====================================================
+
+J-Link Commander reference scripts
+==================================

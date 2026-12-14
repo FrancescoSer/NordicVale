@@ -101,6 +101,7 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Acronyms`: check an acronym joined to other capitals by hyphens as one term, for example CTRL-AP, so that "control access port (CTRL-AP)" counts as a definition. Do not check terms with a number part, such as SHA-256, ML-DSA-65, or EUI-64, which are algorithm and standard names.
 - `Wordiness`: do not suggest "remove" for "extract", which is the technical term in "extract the public key" and in HKDF-Extract.
 - `Headings`: do not flag Authenticated Debug Access Control, the name of the Arm protocol (Arm DEN 0101). This is a project decision.
+- `Headings`: do not flag the SEGGER product name J-Link Commander.
 - `Hyphens`: does not flag a `re-` word that means something else without the hyphen, such as `re-sign` (resign) or `re-cover` (recover). The guide allows a hyphen to prevent ambiguity.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
 - `InformalAbbreviations`: does not flag `FW`, `HW`, or `SW` in a hyphenated acronym, such as `SW-DP` (Serial Wire Debug Port).

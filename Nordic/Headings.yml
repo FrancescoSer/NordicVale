@@ -120,6 +120,7 @@ exceptions:
   - Cortex(?:-[AMR]\d+\w*)?
   - TrustZone
   - TF-M
+  - J-Link Commander
   - J-Link
   - Mbed
   - Python
