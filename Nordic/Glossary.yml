@@ -89,5 +89,10 @@ swap:
   'NORDIC THINGY(?=:)': Nordic Thingy
   # product-names.md:174, "Incorrect: nRF52840 DKs". Use "nRF52840 DK boards".
   '(?<=\bnRF\d{4,5} )DKs': DK boards
-  # product-names.md:109, "Do not use: baremetal (as a single word) or bare-metal (hyphenated)".
-  '[Bb]aremetal|[Bb]are-[Mm]etal': Bare Metal
+  # product-names.md:109, "Do not use: baremetal (as a single word) or bare-metal (hyphenated)",
+  # for the nRF Connect SDK Bare Metal option. The hyphenated form is flagged only as the
+  # name of the option ("bare-metal option", "SDK bare-metal"): as an adjective, bare-metal
+  # is the technical term for code that runs without an operating system, as in "a
+  # bare-metal toolchain" (docs/README.md:10, guide main branch after release 1.0.2).
+  # Project decision.
+  '[Bb]aremetal|[Bb]are-[Mm]etal(?= [Oo]ption)|(?<=SDK )(?:[Bb]are-[Mm]etal|bare [Mm]etal|Bare metal)': Bare Metal

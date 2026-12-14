@@ -52,6 +52,7 @@ Feature: Glossary
             test.md:29:63:Nordic.Glossary:Use 'DK boards' instead of 'DKs'.
             test.md:29:76:Nordic.Glossary:Use 'Bare Metal' instead of 'baremetal'.
             test.md:29:89:Nordic.Glossary:Use 'Bare Metal' instead of 'bare-metal'.
+            test.md:37:76:Nordic.Glossary:Use 'Bare Metal' instead of 'bare-metal'.
             test.rst:4:29:Nordic.Glossary:Use 'ampere meter' instead of 'ammeter'.
             test.rst:6:5:Nordic.Glossary:Use 'Attribute Table' or 'GATT Server Attribute Table' instead of 'ATTDB'.
             test.rst:6:21:Nordic.Glossary:Use 'Attribute Table' or 'GATT Server Attribute Table' instead of 'Attribute Database'.
@@ -101,4 +102,5 @@ Feature: Glossary
             test.rst:30:76:Nordic.Glossary:Use 'Bare Metal' instead of 'baremetal'.
             test.rst:30:89:Nordic.Glossary:Use 'Bare Metal' instead of 'bare-metal'.
             test.rst:44:22:Nordic.Glossary:Use 'nRF Connect SDK' instead of 'NCS'.
+            test.rst:46:76:Nordic.Glossary:Use 'Bare Metal' instead of 'bare-metal'.
             """

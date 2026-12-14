@@ -33,3 +33,5 @@ Do not flag `BLE`, `NCS`, or `id` in code.
 This is known issue NCSDK-34745.
 
 See NRF91-989 and NRF7X-323. Set NRF70_ANT_GAIN_2G. Run nrfutil device recover --family nrf53 --traits jlink.
+
+A bare-metal toolchain builds bare-metal applications. The nRF Connect SDK bare-metal option is flagged.

@@ -106,6 +106,7 @@ False positives fixed after a run over the nRF Connect SDK documentation (`main`
 - `Wordiness`: do not suggest "remove" for "extract", which is the technical term in "extract the public key" and in HKDF-Extract.
 - `Headings`: do not flag Authenticated Debug Access Control, the name of the Arm protocol (Arm DEN 0101). This is a project decision.
 - `Headings`: do not flag the SEGGER product name J-Link Commander.
+- `Glossary`: flags hyphenated *bare-metal* only as the name of the nRF Connect SDK Bare Metal option, such as "bare-metal option". As an adjective, *bare-metal* is the technical term for code that runs without an operating system, as in "a bare-metal toolchain". *baremetal* is still flagged. This is a project decision.
 - `Hyphens`: does not flag `multi-part`, the spelling of the PSA Certified Crypto API, for example "multi-part operation". This is a project decision.
 - `Hyphens`: does not flag a `re-` word that means something else without the hyphen, such as `re-sign` (resign) or `re-cover` (recover). The guide allows a hyphen to prevent ambiguity.
 - `InformalAbbreviations`: does not flag the name of the Repo tool.
