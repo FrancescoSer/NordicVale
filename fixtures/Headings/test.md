@@ -39,3 +39,5 @@
 ## 3.2.1 Adding the UICR data
 
 ## 4 Programming Flow
+
+## Supported Authenticated Debug Access Control commands

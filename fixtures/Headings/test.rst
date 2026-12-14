@@ -60,3 +60,6 @@ CRACEN priority during a call
 
 4 Programming Flow
 ******************
+
+Supported Authenticated Debug Access Control commands
+=====================================================

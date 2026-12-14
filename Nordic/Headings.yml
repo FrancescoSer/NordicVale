@@ -41,6 +41,9 @@ exceptions:
   # Arm PSA API names and the Nordic CRACEN peripheral. Project decision.
   - PSA Crypto
   - PSA Attestation
+  # The name of the Arm protocol Authenticated Debug Access Control (Arm DEN 0101),
+  # which Arm capitalizes. Project decision.
+  - Authenticated Debug Access Control
   - CRACEN
   - nPM PowerUP
   - 'Thingy(?::\d+X?)?'
