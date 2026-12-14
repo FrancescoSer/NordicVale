@@ -146,6 +146,7 @@ BasedOnStyles = Nordic
 
 The `.vale.ini` in this repository also has format-specific settings. Copy its `[*.md]`, `[*.rst]`, and `[sphinx]` sections into your configuration:
 
+- `[*.md]` turns `HeadingDepthRst` off, because a Markdown `#####` heading is the fourth level below the title.
 - `[*.md]` `TokenIgnores` skips `</br>`. It is not a valid HTML tag, so Vale drops it and joins the text on either side, and `Spacing` flags `bits.</br>It` as `bits.It`.
 - `TokenIgnores` skips reStructuredText roles (such as `:ref:` and `:c:func:`), inline literals, `|substitutions|`, and the embedded targets of hyperlinks. It does not skip the `:term:` role, whose text the reader sees and which can define an acronym.
 - `TokenIgnores` also skips `code-block` directives whose language contains `+` or `#`, such as `C++`. Vale 3.25.1 does not recognize these directives as code, so without this setting it lints their body as prose.
@@ -158,7 +159,7 @@ To check that your configuration loads without warnings, run `vale ls-config`.
 - Vale renders `.rst` files with docutils (`rst2html`), so docutils must be installed in the environment that runs Vale. Without it, Vale cannot lint `.rst` files.
 - docutils already removes literal blocks (`::`), `code`, `code-block`, and `parsed-literal` directives, comments, and inline literals before linting. It also drops the content of Sphinx-only directives, such as `toctree`, that it does not know.
 - Markdown code spans and fenced code blocks are ignored by default.
-- Heading levels differ between the two formats. docutils renders the title of an `.rst` page as a separate top-level heading and numbers the sections below it from the top level again, so an `.rst` heading renders one HTML level up from the same heading in Markdown: a fifth-level `.rst` heading is an `h4`. Vale scopes cannot differ by format, so `HeadingDepth` (scopes `h5` and `h6`) flags a fifth-level heading in Markdown, but only a sixth-level heading in reStructuredText.
+- Heading levels differ between the two formats. The guide allows four levels below the page title. In Markdown, `#` is the title, so `HeadingDepth` flags `######`. docutils renders the title of an `.rst` page as a separate top-level heading and numbers the sections below it from the top level again, so the fifth level below the title is already an `h5`. `HeadingDepthRst` flags that `h5`. Vale scopes cannot differ by format, so turn `HeadingDepthRst` off in the `[*.md]` section, as the `.vale.ini` in this repository does. Without that setting, Markdown keeps the limit of four levels including the title.
 
 ## Rules
 
@@ -195,7 +196,7 @@ These rules are disabled (`.yml_ignored`) until the style guide resolves a confl
 
 | Check | Implementations |
 |:---|:---|
-| `existence` | `Accessibility.yml`, `AdmonitionType.yml`, `Adverbs.yml`, `AltText.yml`, `Apostrophes.yml`, `CodeFormatting.yml`, `ColonMisuse.yml`, `CompoundNumbers.yml`, `Condescending.yml`, `ContractionsAvoid.yml`, `Dashes.yml`, `DateFormat.yml`, `DateNumbers.yml`, `DateOrder.yml`, `Ellipses.yml`, `Exclamation.yml`, `FirstPerson.yml`, `FromRange.yml`, `Gender.yml`, `GeneralURL.yml`, `HeadingAcronyms.yml`, `HeadingCodeOnly.yml`, `HeadingDepth.yml`, `HeadingPeriod.yml`, `HeadingPunctuation.yml`, `Hyphens.yml`, `LeadingZero.yml`, `LinkText.yml`, `MonthYearComma.yml`, `Negative.yml`, `NonEnglish.yml`, `NumberWithUnit.yml`, `Ordinal.yml`, `OxfordComma.yml`, `Passive.yml`, `Percentages.yml`, `Plurals.yml`, `PrintReferences.yml`, `PriorReading.yml`, `Quotes.yml`, `RangeTime.yml`, `Semicolon.yml`, `Slang.yml`, `Spacing.yml`, `Suspended.yml`, `TableNotes.yml`, `TrademarkSymbols.yml`, `Vocab.yml`, `We.yml` |
+| `existence` | `Accessibility.yml`, `AdmonitionType.yml`, `Adverbs.yml`, `AltText.yml`, `Apostrophes.yml`, `CodeFormatting.yml`, `ColonMisuse.yml`, `CompoundNumbers.yml`, `Condescending.yml`, `ContractionsAvoid.yml`, `Dashes.yml`, `DateFormat.yml`, `DateNumbers.yml`, `DateOrder.yml`, `Ellipses.yml`, `Exclamation.yml`, `FirstPerson.yml`, `FromRange.yml`, `Gender.yml`, `GeneralURL.yml`, `HeadingAcronyms.yml`, `HeadingCodeOnly.yml`, `HeadingDepth.yml`, `HeadingDepthRst.yml`, `HeadingPeriod.yml`, `HeadingPunctuation.yml`, `Hyphens.yml`, `LeadingZero.yml`, `LinkText.yml`, `MonthYearComma.yml`, `Negative.yml`, `NonEnglish.yml`, `NumberWithUnit.yml`, `Ordinal.yml`, `OxfordComma.yml`, `Passive.yml`, `Percentages.yml`, `Plurals.yml`, `PrintReferences.yml`, `PriorReading.yml`, `Quotes.yml`, `RangeTime.yml`, `Semicolon.yml`, `Slang.yml`, `Spacing.yml`, `Suspended.yml`, `TableNotes.yml`, `TrademarkSymbols.yml`, `Vocab.yml`, `We.yml` |
 | `substitution` | `AmericanSpelling.yml`, `CulturallySensitive.yml`, `Foreign.yml`, `GenderBias.yml`, `Glossary.yml`, `GlossaryPreferred.yml`, `HeadingVersus.yml`, `HexPrefix.yml`, `Idioms.yml`, `InformalAbbreviations.yml`, `Shall.yml`, `Terms.yml`, `URLFormat.yml`, `Wordiness.yml` |
 | `capitalization` | `Headings.yml` |
 | `consistency` | `Lifecycle.yml` |
