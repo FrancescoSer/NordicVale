@@ -73,6 +73,7 @@ Nordic is backed by the Nordic guide only. These are now in the separate `Nordic
 
 ### Changes to existing rules
 
+- `HeadingDepth`: the four levels are below the page title (techdocs-style-guide PR #34). In Markdown, the rule now fires from `######`. The new rule `HeadingDepthRst` flags the fifth level below the title in rst, an `h5`. Turn `HeadingDepthRst` off in the `[*.md]` section of `.vale.ini`.
 - `Headings`: a word after a colon is no longer treated as a first word. It takes a capital only if it is a proper noun (capitalization.md:48), so "Appendix A: hardware reference" passes and "Setup: Reference scripts" is flagged. Appendix, Figure, Section, and Table with an identifier, such as "Appendix A", are not flagged (capitalization.md:59).
 - `Accessibility`: flags `able-bodied` and `non-disabled` again. The guide does not cover them, but the [MSWSG accessibility terms](https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/accessibility-terms) still list them as terms to avoid. They are tagged `# source: MSWSG`.
 - `Adverbs`: adds `actually` (`writing-tips/scannable-writing.md:156`) and `basically`.
