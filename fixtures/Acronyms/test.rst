@@ -42,7 +42,7 @@ The DEMO-AP port is not defined. The debug access port (DBG-AP) is defined, so t
 
 The timestamp is in ISO 8601 format, the spec is Arm DEN 0101, and the key is a PKCS#8 file with the code STAGE 1.
 
-The GNU toolchain for RISC-V runs on GNOME, and QCBOR parses the token.
+The GNU toolchain for RISC-V runs on GNOME, and QCBOR parses the token. The AUTHOP key is revoked.
 
 The RAM has two areas:
 

@@ -73,8 +73,9 @@ script: |
     "ACME", "COM", "DEBUG", "GET", "HEX", "HOST", "IDLE", "LESS", "NET", "NOTE",
     "OFF", "PATH", "POST", "PRO", "RAW", "RESET", "STOP", "ZIP",
     // Names that are written in capitals and never spelled out: projects and
-    // architectures (GNU, GNOME, RISC-V) and libraries (QCBOR). Project decision.
-    "GNOME", "GNU", "QCBOR", "RISC-V"
+    // architectures (GNU, GNOME, RISC-V), libraries (QCBOR), and the AUTHOP
+    // debug operation. Project decision.
+    "AUTHOP", "GNOME", "GNU", "QCBOR", "RISC-V"
   ]
   exceptions := {}
   for x in exception_list { exceptions[x] = true }
