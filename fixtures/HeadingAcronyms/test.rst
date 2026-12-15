@@ -1,4 +1,4 @@
-Configure the UART peripheral
+Configure the GPIO peripheral
 #############################
 
 Body text.
@@ -51,6 +51,12 @@ PSA Crypto and PSA Attestation services
 
 CRACEN priority
 ===============
+
+Booting through ADAC and revoking an AUTHOP key
+===============================================
+
+Viewing the UART output
+=======================
 
 Entering DFU mode
 =================

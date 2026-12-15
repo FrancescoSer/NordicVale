@@ -46,6 +46,15 @@ exceptions:
   - TE
   # CRACEN, the name of the Nordic cryptographic accelerator. Project decision.
   - CRACEN
+  # UART. Source: content-structure/headings.md:64, "| Using the UART (Universal
+  # Asynchronous Receiver/Transmitter) | Using the UART |", where the clean
+  # heading keeps the acronym. Anchored, so that a definition such as "(UART)"
+  # is still flagged.
+  - '^UART$'
+  # Debug terms that the IronSide TE documentation uses in headings, because
+  # its readers know them better than the full terms: ADAC (Authenticated Debug
+  # Access Control) and AUTHOP (authenticated operation). Project decision.
+  - '^(?:ADAC|AUTHOP)$'
   # Acronyms that embedded developers know, in headings such as "Client ID",
   # "Device UUID", or "Preparing an OTA update". Project decision.
   - AES

@@ -1,4 +1,4 @@
-# Configure the UART peripheral
+# Configure the GPIO peripheral
 
 Body text.
 
@@ -33,6 +33,10 @@ Body text with UART and GPIO is not a heading.
 ## PSA Crypto and PSA Attestation services
 
 ## CRACEN priority
+
+## Booting through ADAC and revoking an AUTHOP key
+
+## Viewing the UART output
 
 ## Entering DFU mode
 
